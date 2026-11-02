@@ -1,0 +1,607 @@
+h1{
+    text-align: center;
+    background: #004c99;
+    color:white;
+    width:70%;
+    margin:auto;
+    border-radius: 0.5cm
+}
+nav a{
+    text-decoration: none;
+    background: #cc6600;
+    font-size: 0.8cm;
+    font-family: Arial;
+    padding: 0.2cm;
+    text-align: center;
+    color: #ccffcc;
+    border-radius: 0.5cm
+}
+nav{
+    text-align: center;
+    width: 80%;
+    margin: auto;
+    border-radius: 10px;
+    padding: 0.3cm;
+}
+nav a:hover{
+    background: #0066cc
+}
+td,th{
+    font-size: 0.6cm;
+    text-align: center
+}
+th{
+    background: #ccffcc;
+    padding-left: 0.5cm;
+    padding-right: 0.5cm
+}
+table{
+    margin: auto
+}
+body{
+    margin-left: 2.5cm;
+    margin-right: 2.5cm
+}
+/* SOLO PARA INDEX */
+.inicio section{
+    font-size: 0.7cm;
+    font-family: Verdana;
+    text-align: justify;
+    margin-bottom: 0.5cm;
+    color: white;
+}
+.inicio section h2{
+    color: white;
+    text-align: left;
+    animation: aparecerSubtitulo 1.5s ease;
+}
+/* ANIMACION TITULO PRINCIPAL */
+header h1{
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #e8ff47;
+    animation: tipeo 3s steps(12) 1;
+}
+footer{
+    color:white;
+    text-align:center;
+    font-size: 0.6cm;
+    margin-top: 1cm;
+    background: rgba(0,0,0,0.5);
+    padding: 0.5cm
+}
+img{
+    display: block;
+    margin: auto
+}
+#videoFondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+/* CONTENEDOR DE PRODUCTOS */
+.contenedor-productos{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+/* CADA PRODUCTO */
+.producto{
+    text-align: center;
+    width: 20%;
+    background: rgba(0,0,0,0.5);
+    padding: 0.3cm;
+    border-radius: 10px;
+    color: white;
+    transition: all 0.4s ease;
+    animation: aparecerProducto 1s ease;
+}
+/* EFECTO AL PASAR EL MOUSE */
+.producto:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+/* IMÁGENES DE PRODUCTO */
+.producto img{
+    width: 100%;
+    transition: transform 0.4s ease
+}
+.producto:hover img{
+    transform: scale(1.08);
+}
+/* TABLA */
+table{
+    margin: auto;
+    border-collapse: collapse;
+    width: 45%;
+    background-color: white;
+    box-shadow: 0 0 0.26cm gray;
+}
+th{
+    background-color: #ccffcc;
+    padding: 0.26cm;
+}
+td{
+    padding: 0.26cm;
+}
+table, th, td{
+    border: 0.05cm solid black;
+}
+/* FORMULARIO */
+form{
+    width: 100%;
+    max-width: 11.1cm;
+    margin: 0.8cm auto;
+    background-color: white;
+    padding: 0.66cm;
+    border-radius: 0.26cm;
+    box-shadow: 0 0 0.26cm gray;
+    box-sizing: border-box;
+}
+input,
+textarea{
+    width: 100%;
+    padding: 0.21cm;
+    margin-top: 0.13cm;
+    margin-bottom: 0.4cm;
+    border-radius: 0.13cm;
+    border: 0.03cm solid gray;
+}
+button{
+    width: 100%;
+    padding: 0.26cm;
+    background-color: #cc6600;
+    color: white;
+    border: none;
+    font-size: 0.42cm;
+    cursor: pointer;
+}
+button:hover{
+    background-color: #0066cc;
+}
+h2{
+    text-align: center;
+    margin-top: 0.8cm;
+}
+input[type="radio"],
+input[type="checkbox"]{
+    width: auto;
+    margin-right: 0.16cm;
+}
+textarea{
+    resize: none;
+    overflow: hidden;
+    min-height: 2.1cm;
+}
+/* SERVICIOS DE ENTREGA(texto normal negro) */
+body:not(.inicio) section{
+    color: black;
+}
+body:not(.inicio) h2{
+    color: black;
+}
+/* CONTACTOS */
+.contenedor-contacto{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.formulario-contacto{
+    width: 50%;
+}
+.texto-contacto{
+    width: 50%;
+    color: black
+}
+.texto-contacto p{
+    font-size: 0.8cm;
+    text-align: justify;
+}
+/* FONDO PARA TODAS LAS PAGINAS */
+.fondos{
+    background-image: url("../Fondos/FONDO2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+/* CONTACTOS RESPONSIVE */
+.enviar{
+    transition: all 0.4s;
+}
+.enviar:hover{
+    background: #27F56C;
+    transform: scale(1.02);
+}
+.contenedor-contacto{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.formulario-contacto{
+    flex: 1 1 450px;
+}
+.formulario-contacto fieldset{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fff;
+}
+.formulario-contacto label{
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: black;
+}
+.formulario-contacto input,
+.formulario-contacto textarea{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.texto-contacto,
+.formulario-contacto{
+    flex: 1 1 450px;
+    width: 100%;
+}
+.texto-contacto{
+    color: black;
+}
+.texto-contacto p{
+    font-size: 0.8cm;
+    text-align: justify;
+}
+.contenedor-tabla{
+    width: 100%;
+    overflow-x: auto;
+}
+.tabla-contacto{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+.tabla-contacto th,
+.tabla-contacto td{
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+/* SERVICIOS DE ENTREGA */
+/* EFECTO FORMULARIO */
+form{
+    transition: 0.4s;
+}
+form:hover{
+    box-shadow: 0 0 0.5cm #0066cc;
+}
+/* EFECTO TABLA */
+table{
+    transition: 0.4s;
+}
+table:hover{
+    box-shadow: 0 0 0.5cm #0066cc;
+    transform: rotateX(3deg);
+}
+/* OPCIONES ENTREGA */
+.opciones-entrega{
+    margin-top: 0.2cm;
+    margin-bottom: 0.4cm;
+}
+
+.opciones-entrega label{
+    display: block;
+    margin-bottom: 0.2cm;
+}
+
+.terminos{
+    margin-top: 0.3cm;
+    margin-bottom: 0.4cm;
+}
+/* ANIMACIONES SOLO SERVICIOS */
+.servicios form{
+    animation: aparecerFormulario 1.2s ease;
+}
+
+.servicios table{
+    animation: aparecerTabla 1.2s ease;
+}
+/* BOTÓN EXPLORAR CATÁLOGO */
+.boton-catalogo{
+    display: block;
+    width: 250px;
+    margin: 25px auto;
+    padding: 12px;
+    background: #cc6600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+.boton-catalogo:hover{
+    background: #0066cc;
+    transform: scale(1.05);
+}
+/* Fondo oscuro que cubre toda la pantalla para la ventana flotante*/
+.modal-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Caja contenedora del mensaje */
+.modal-contenido {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    text-align: center;
+    max-width: 450px;
+    width: 85%;
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+}
+
+/* Título principal del modal */
+.modal-contenido h3 {
+    margin: 0 0 10px 0;
+    font-family: Arial;
+    color: #004c99;
+    font-size: 0.7cm;
+}
+
+/* Párrafo con el texto */
+.modal-contenido p {
+    margin: 0 0 20px 0;
+    font-family: Verdana;
+    color: #333;
+    font-size: 0.45cm;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Botón de cerrar */
+.modal-btn {
+    background-color: #cc6600;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 0.5cm;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: auto;
+}
+
+.modal-btn:hover {
+    background-color: #0066cc;
+}
+
+/* Clase auxiliar que usará JS para activar las animaciones de entrada */
+.modal-activo {
+    opacity: 1;
+}
+.modal-activo .modal-contenido {
+    transform: scale(1);
+}
+/* flexbox para diseño responsivo*/
+.contenedor-servicios{
+    display:flex;
+    flex-direction:column;
+    gap:0.8cm;
+}
+
+.tabla-servicio{
+    flex:1;
+}
+
+.formulario-servicio{
+    flex:1;
+}
+
+/* LISTA DESPLEGABLE */
+select{
+    width:100%;
+    padding:0.21cm;
+    margin-top:0.13cm;
+    margin-bottom:0.4cm;
+    border-radius:0.13cm;
+    border:0.03cm solid gray;
+}
+
+/* MENSAJE DE CONFIRMACIÓN */
+#resultado{
+    margin-top:0.5cm;
+    font-weight:bold;
+    color:#0066cc;
+    text-align:center;
+}
+
+/* EFECTO AL SELECCIONAR CAMPOS DEL FORMULARIO */
+input:focus,textarea:focus,select:focus{
+    border-color:#0066cc;
+    box-shadow:0 0 0.15cm #0066cc;
+    outline:none;
+}
+.separacion{
+    margin-top: 0.5cm;
+    list-style: none;
+}
+@keyframes aparecerFormulario{
+    from{
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aparecerTabla{
+    from{
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* ANIMACION DE TIPEO */
+@keyframes tipeo{
+    from{
+        width: 0;
+    }
+    to{
+        width: 100%;
+    }
+}
+@keyframes aparecerSubtitulo{
+    from{
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes aparecerProducto{
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* RESPONSIVE PARA CELULARES */
+@media screen and (max-width: 768px){
+    body{
+        margin-left: 0.5cm;
+        margin-right: 0.5cm;
+    }
+    h1{
+        width: 95%;
+        font-size: 1cm;
+    }
+    nav{
+        width: 100%;
+        padding: 0.2cm;
+    }
+    nav a{
+        display: block;
+        margin: 0.2cm auto;
+        font-size: 0.6cm;
+    }
+    .inicio section{
+        font-size: 0.5cm;
+    }
+    .inicio section h2{
+        font-size: 0.7cm;
+        white-space: normal;
+    }
+    footer{
+        font-size: 0.45cm;
+    }
+    .contenedor-contacto{
+        flex-direction: column;
+    }
+
+    .formulario-contacto,
+    .texto-contacto{
+        width: 100%;
+    }
+
+    .producto{
+        width: 90%;
+    }
+
+    table{
+        width: 100%;
+    }
+    .boton-catalogo{
+        width: 90%;
+        font-size: 16px;
+    }
+}
+[hidden] {
+    display: none !important;
+}
+
+/* CONTENEDOR DEL CATÁLOGO */
+#catalogo-db {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* BOTÓN AGREGAR PRODUCTO */
+#catalogo-db .btn-agregar-producto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+    align-self: flex-start;
+
+    width: auto;
+    height: fit-content;
+    padding: 10px 16px;
+
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+#catalogo-db .producto .btn {
+    width: auto;
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+/* DESCRIPCIÓN DEL PRODUCTO */
+.producto .descripcion-producto {
+    font-size: 14px;
+    color: #e0e0e0;
+    line-height: 1.5;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+/* PRECIO DEL PRODUCTO */
+.producto .precio-producto {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    margin: 12px 0;
+}

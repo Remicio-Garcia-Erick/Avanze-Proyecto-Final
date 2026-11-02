@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mis Compras</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+</head>
+<body class="fondos p-4">
+    <div class="container bg-white p-4 rounded shadow">
+        <h2 class="mb-4">Historial de Mis Compras</h2>
+        <div id="contenedor-compras">
+            <p class="text-muted">Cargando tus compras...</p>
+        </div>
+        <a href="Ropa.html" class="btn btn-dark mt-3">Volver al catálogo</a>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const usuario = JSON.parse(sessionStorage.getItem("urbanstyle_usuario"));
+            const contenedor = document.getElementById("contenedor-compras");
+
+            if (!usuario) {
+                contenedor.innerHTML = '<p class="text-danger">Debes iniciar sesión para ver tus compras.</p>';
+                return;
+            }
+
+            const correo = usuario.correo || usuario.email;
+
+            try {
+                const res = await fetch(`/api/pedidos/usuario/${correo}`);
+                if (!res.ok) throw new Error("Error al obtener el historial.");
+
+                const pedidos = await res.json();
+
+                if (pedidos.length === 0) {
+                    contenedor.innerHTML = '<p class="text-muted">Aún no has realizado ninguna compra.</p>';
+                    return;
+                }
+
+                contenedor.innerHTML = "";
+                pedidos.forEach(pedido => {
+                    contenedor.innerHTML += `
+                        <div class="card mb-3 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">Pedido #${pedido.id || 'N/A'}</h5>
+                                <p class="mb-1 text-muted">Dirección: ${pedido.direccionEnvio}</p>
+                                <p class="mb-1 fw-bold text-success">Total: S/ ${pedido.total.toFixed(2)}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                contenedor.innerHTML = `<p class="text-danger">${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

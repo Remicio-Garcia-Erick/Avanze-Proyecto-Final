@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>PROYECTO WEB</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <script>
+        function irCatalogo() {
+
+            let respuesta = confirm("¿Deseas ingresar al catálogo de UrbanStyle?");
+
+            if (respuesta) {
+                window.location.href = "Paginas/Ropa.html";
+            }
+        }
+    </script>
+</head>
+
+<body class="inicio">
+    <video autoplay muted loop id="videoFondo">
+        <source src="Videos/FONDO.mp4" type="video/mp4">
+    </video>
+    <header>
+        <h1>UrbanStyle</h1>
+    </header>
+    <hr>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="Paginas/Ofertas.html">Ofertas</a>
+        <a href="Paginas/ServiciosDeEntrega.html">Servicios De Entrega</a>
+        <a href="Paginas/Ropa.html">Ropa</a>
+        <a href="Paginas/Contactos.html">Contactos</a>
+        <li class="nav-item ms-lg-3 separacion">
+            <a class="btn btn-outline-light btn-sm px-3 py-2 fw-semibold" href="Paginas/login.html">
+                Iniciar Sesión / Registrarse
+            </a>
+        </li>
+    </nav>
+    <hr>
+    <section>
+        <h2>Bienvenido a UrbanStyle</h2>
+        <p>La mejor moda urbana</p>
+    </section>
+    <hr>
+    <section>
+        <h2>¿Quiénes somos?</h2>
+        <p>UrbanStyle es una tienda de ropa urbana que ofrece las últimas tendencias en moda juvenil.
+            Nos enfocamos en brindar calidad, estilo y comodidad para nuestros clientes.</p>
+    </section>
+    <hr>
+    <section>
+        <h2>¿Por qué elegirnos?</h2>
+        <ul>
+            <li>Ropa de alta calidad</li>
+            <li>Precios accesibles</li>
+            <li>Envíos rápidos</li>
+            <li>Últimas tendencias</li>
+        </ul>
+    </section>
+    <hr>
+    <section>
+        <h2>Ofertas Especiales Cada Semana</h2>
+        <p>¡Aprovecha nuestros variados descuentos en todo tipo de ropa seleccionada!</p>
+        <button class="boton-catalogo" onclick="irCatalogo()">
+            Explorar catálogo
+        </button>
+    </section>
+    <footer>
+        <p>&copy; 2026 UrbanStyle - Todos los derechos reservados</p>
+        <p>Correo: urbanstyle@gmail.com</p>
+        <p>Teléfono: 987654321</p>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
