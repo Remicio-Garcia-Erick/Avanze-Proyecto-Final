@@ -1,42 +1,52 @@
 package com.urbanstyle.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
-@Table(name = "producto")
+@Table(name = "productos")
 public class Producto {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_producto")
     private Integer id;
-    
-    @Column(name = "nombre_producto")
-    private String nombreProducto;
-    
-    @Column(name = "descripcion")
-    private String descripcion;
-    
-    @Column(name = "precio")
-    private Double precio;
-    
-    @Column(name = "stock")
-    private Integer stock;
-    
-    @Column(name = "imagen")
-    private String imagen;
-    
-    @Column(name = "id_categoria")
-    private Integer idCategoria;
-    
-    @Column(name = "id_tienda")
-    private Integer idTienda;
 
-    @Column(name = "en_oferta")
+    @Column(nullable = false)
+    private String nombreProducto;
+
+    @Column(length = 1000)
+    private String descripcion;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal precioMayorista;
+
+    private Integer minimoMayorista;
+
+    @Column(nullable = false)
+    private Integer stock;
+
+    private Long idCategoria;
+
+    private String nombreCategoria;
+
+    private String tipo;
+
+    private String tallas;
+
+    private String colores;
+
+    private String imagen;
+
     private Boolean enOferta;
 
-    // Campo de tipo agregado para que funcione el filtrado
-    @Column(name = "tipo")
-    private String tipo;
+    private String tiendaGamarra;
+
+    private String microempresa;
+
+    private String estadoAprobacion;
 
     public Integer getId() {
         return id;
@@ -50,56 +60,96 @@ public class Producto {
         return nombreProducto;
     }
 
-    public void setNombreProducto(String value) {
-        this.nombreProducto = value;
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
     }
 
     public String getDescripcion() {
         return descripcion;
     }
 
-    public void setDescripcion(String value) {
-        this.descripcion = value;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
-    public Double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
 
-    public void setPrecio(Double value) {
-        this.precio = value;
+    public void setPrecio(BigDecimal precio) {
+        this.precio = precio;
+    }
+
+    public BigDecimal getPrecioMayorista() {
+        return precioMayorista;
+    }
+
+    public void setPrecioMayorista(BigDecimal precioMayorista) {
+        this.precioMayorista = precioMayorista;
+    }
+
+    public Integer getMinimoMayorista() {
+        return minimoMayorista;
+    }
+
+    public void setMinimoMayorista(Integer minimoMayorista) {
+        this.minimoMayorista = minimoMayorista;
     }
 
     public Integer getStock() {
         return stock;
     }
 
-    public void setStock(Integer value) {
-        this.stock = value;
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
+    public Long getIdCategoria() {
+        return idCategoria;
+    }
+
+    public void setIdCategoria(Long idCategoria) {
+        this.idCategoria = idCategoria;
+    }
+
+    public String getNombreCategoria() {
+        return nombreCategoria;
+    }
+
+    public void setNombreCategoria(String nombreCategoria) {
+        this.nombreCategoria = nombreCategoria;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public String getTallas() {
+        return tallas;
+    }
+
+    public void setTallas(String tallas) {
+        this.tallas = tallas;
+    }
+
+    public String getColores() {
+        return colores;
+    }
+
+    public void setColores(String colores) {
+        this.colores = colores;
     }
 
     public String getImagen() {
         return imagen;
     }
 
-    public void setImagen(String value) {
-        this.imagen = value;
-    }
-
-    public Integer getIdCategoria() {
-        return idCategoria;
-    }
-
-    public void setIdCategoria(Integer value) {
-        this.idCategoria = value;
-    }
-
-    public Integer getIdTienda() {
-        return idTienda;
-    }
-
-    public void setIdTienda(Integer value) {
-        this.idTienda = value;
+    public void setImagen(String imagen) {
+        this.imagen = imagen;
     }
 
     public Boolean getEnOferta() {
@@ -110,11 +160,27 @@ public class Producto {
         this.enOferta = enOferta;
     }
 
-    public String getTipo() {
-        return tipo;
+    public String getTiendaGamarra() {
+        return tiendaGamarra;
     }
 
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
+    public void setTiendaGamarra(String tiendaGamarra) {
+        this.tiendaGamarra = tiendaGamarra;
+    }
+
+    public String getMicroempresa() {
+        return microempresa;
+    }
+
+    public void setMicroempresa(String microempresa) {
+        this.microempresa = microempresa;
+    }
+
+    public String getEstadoAprobacion() {
+        return estadoAprobacion;
+    }
+
+    public void setEstadoAprobacion(String estadoAprobacion) {
+        this.estadoAprobacion = estadoAprobacion;
     }
 }

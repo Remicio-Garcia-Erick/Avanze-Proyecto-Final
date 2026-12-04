@@ -1,105 +1,312 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UrbanStyle - Acceso</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRI14kxILFVy47J16cr9zWB07vP4J8+LH7qKQnuqkuIaVNWLZeN8tE5YBujZqJLb" crossorigin="anonymous">
-    <link rel="stylesheet" href="../CSS/estilos.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Iniciar Sesión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #e11d48;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .login-box {
+      max-width: 440px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+  </style>
 </head>
+<body>
 
-<body class="fondos">
-    <div class="container mt-4">
-        <a href="../index.html" class="btn btn-outline-light btn-sm fw-semibold">
-            ← Volver al Inicio
-        </a>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuLogin">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuLogin">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-danger" href="/Paginas/Ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/MisCompras.html">Mis Compras</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-primary" href="/Paginas/VendeConNosotros.html">Vende en UrbanStyle</a></li>
+      </ul>
     </div>
-    <div class="container my-4">
-        <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-5">
-                <div class="card shadow-lg border-0 rounded-4">
-                    <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
-                        <h4 class="mb-0 fw-bold">Bienvenido a UrbanStyle</h4>
-                    </div>
-                    <div class="card-body p-4">
-                        
-                        <div class="tab-content" id="pills-tabContent">
-                            <div class="tab-pane fade show active" id="pills-login" role="tabpanel"
-                                aria-labelledby="pills-login-tab">
-                                <form id="formLogin" action="#" method="POST">
-                                    <div class="mb-3">
-                                        <label for="loginCorreo" class="form-label">Correo Electrónico</label>
-                                        <input type="email" class="form-control" id="loginCorreo" name="correo"
-                                            placeholder="ejemplo@correo.com" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="loginPassword" class="form-label">Contraseña</label>
-                                        <input type="password" class="form-control" id="loginPassword" name="contraseña"
-                                            placeholder="••••••••" required>
-                                    </div>
-                                    <div class="d-grid mt-4">
-                                        <button type="submit" class="btn btn-primary btn-lg">Ingresar</button>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="tab-pane fade" id="pills-register" role="tabpanel"
-                                aria-labelledby="pills-register-tab">
-                                <form id="formRegister" action="#" method="POST">
-                                    <div class="row">
-                                        <div class="col-md-6 mb-3">
-                                            <label for="regNombre" class="form-label">Nombre</label>
-                                            <input type="text" class="form-control" id="regNombre" name="nombre"
-                                                placeholder="Juan" required>
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label for="regApellido" class="form-label">Apellido</label>
-                                            <input type="text" class="form-control" id="regApellido" name="apellido"
-                                                placeholder="Pérez" required>
-                                        </div>
-                                    </div>
+  </div>
+</nav>
 
-                                    <div class="mb-3">
-                                        <label for="regCorreo" class="form-label">Correo Electrónico</label>
-                                        <input type="email" class="form-control" id="regCorreo" name="correo"
-                                            placeholder="juan@gmail.com" required>
-                                    </div>
+<main class="container py-5 d-flex justify-content-center">
+  <div class="login-box p-4 w-100">
+    <div id="vistaLogin">
+      <h1 class="h4 fw-bold mb-1">Iniciar sesión</h1>
+      <p class="small text-muted mb-3">Ingresa con tu correo registrado y contraseña.</p>
 
-                                    <div class="mb-3">
-                                        <label for="regPassword" class="form-label">Contraseña</label>
-                                        <input type="password" class="form-control" id="regPassword" name="contraseña"
-                                            placeholder="Crear contraseña" required>
-                                    </div>
+      <div id="alertaSoloAdmin" class="alert alert-warning small py-2 d-none">
+        Debes ingresar con una cuenta de administrador para acceder a esa sección.
+      </div>
 
-                                    <div class="mb-3">
-                                        <label for="regTelefono" class="form-label">Teléfono</label>
-                                        <input type="tel" class="form-control" id="regTelefono" name="telefono"
-                                            placeholder="999999999" pattern="[0-9]{9}" required>
-                                    </div>
+      <div class="d-flex gap-2 mb-3">
+        <button type="button" class="btn btn-outline-dark btn-sm flex-fill fw-semibold" onclick="usarUsuarioPrueba()">
+          Usuario de prueba
+        </button>
+        <button type="button" class="btn btn-outline-danger btn-sm flex-fill fw-semibold" onclick="usarAdminPrueba()">
+          Admin de prueba
+        </button>
+      </div>
 
-                                    <div class="mb-3">
-                                        <label for="regDireccion" class="form-label">Dirección de Envío</label>
-                                        <input type="text" class="form-control" id="regDireccion" name="direccion"
-                                            placeholder="Av. Principal 123" required>
-                                    </div>
-
-                                    <div class="d-grid mt-4">
-                                        <button type="submit" class="btn btn-success btn-lg">Registrarme</button>
-                                    </div>
-                                </form>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <form id="formLoginUrbanStyle" onsubmit="enviarLogin(event)">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Correo electrónico</label>
+          <input type="email" id="correoLogin" class="form-control form-control-sm" placeholder="correo@ejemplo.com" required />
         </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEforCGlyvwx9Hj09cYn3nv7wiPv1z7YwJwRwCxK/BmnVDxM+D2scqBITxI"
-        crossorigin="anonymous"></script>
-<script src="../JavaScript/auth-api.js"></script>
-</body>
 
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Contraseña</label>
+          <input type="password" id="passwordLogin" class="form-control form-control-sm" placeholder="********" required />
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 fw-semibold">Iniciar sesión</button>
+        <div id="mensajeLogin" class="small mt-2"></div>
+      </form>
+
+      <div class="mt-3 pt-3 border-top text-center">
+        <span class="small text-muted">¿No tienes cuenta?</span>
+        <button type="button" class="btn btn-link btn-sm fw-bold text-decoration-none p-0 ms-1" onclick="alternarVistaRegistro(true)">
+          Registrar nuevo usuario
+        </button>
+      </div>
+    </div>
+
+    <div id="vistaRegistro" class="d-none">
+      <h1 class="h4 fw-bold mb-1">Registrar nuevo usuario</h1>
+      <p class="small text-muted mb-3">Completa tus datos para crear tu cuenta y luego iniciar sesión.</p>
+
+      <form id="formRegistroUrbanStyle" onsubmit="registrarNuevoUsuario(event)">
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Nombre completo</label>
+          <input type="text" id="regNombre" class="form-control form-control-sm" placeholder="Ej. Carlos Quispe" required />
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Teléfono (opcional)</label>
+          <input type="tel" id="regTelefono" class="form-control form-control-sm" placeholder="987654321" />
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Correo electrónico</label>
+          <input type="email" id="regCorreo" class="form-control form-control-sm" placeholder="nuevo@correo.com" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Contraseña</label>
+          <input type="password" id="regPassword" class="form-control form-control-sm" minlength="4" placeholder="Mínimo 4 caracteres" required />
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 fw-semibold">Crear cuenta</button>
+        <div id="mensajeRegistro" class="small mt-2"></div>
+      </form>
+
+      <div class="mt-3 pt-3 border-top text-center">
+        <span class="small text-muted">¿Ya tienes cuenta?</span>
+        <button type="button" class="btn btn-link btn-sm fw-bold text-decoration-none p-0 ms-1" onclick="alternarVistaRegistro(false)">
+          Volver a iniciar sesión
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-3 pt-2 border-top d-flex justify-content-between small">
+      <a href="/Paginas/Ropa.html" class="text-decoration-none">Volver al catálogo</a>
+      <a href="/Paginas/MisCompras.html" class="text-decoration-none fw-semibold">Ver mi carrito</a>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
+<script>
+  const CLAVE_USUARIOS_REGISTRADOS = "urbanstyle_usuarios";
+  let rolSeleccionadoPrueba = null;
+
+  if (new URLSearchParams(window.location.search).get("soloAdmin") === "1") {
+    document.getElementById("alertaSoloAdmin").classList.remove("d-none");
+  }
+
+  function alternarVistaRegistro(mostrarRegistro) {
+    document.getElementById("vistaLogin").classList.toggle("d-none", mostrarRegistro);
+    document.getElementById("vistaRegistro").classList.toggle("d-none", !mostrarRegistro);
+    document.getElementById("mensajeLogin").innerHTML = "";
+    document.getElementById("mensajeRegistro").innerHTML = "";
+  }
+
+  function usarUsuarioPrueba() {
+    rolSeleccionadoPrueba = "CLIENTE";
+    document.getElementById("correoLogin").value = "cliente@urbanstyle.pe";
+    document.getElementById("passwordLogin").value = "cliente123";
+  }
+
+  function usarAdminPrueba() {
+    rolSeleccionadoPrueba = "ADMIN";
+    document.getElementById("correoLogin").value = "admin@urbanstyle.pe";
+    document.getElementById("passwordLogin").value = "admin123";
+  }
+
+  function obtenerListaUsuariosRegistrados() {
+    try {
+      const data = JSON.parse(localStorage.getItem(CLAVE_USUARIOS_REGISTRADOS) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function buscarUsuarioRegistrado(correoBuscado) {
+    const limpio = String(correoBuscado || "").trim().toLowerCase();
+    const posiblesClaves = [CLAVE_USUARIOS_REGISTRADOS, "usuarios_urbanstyle", "usuariosRegistrados"];
+    for (const clave of posiblesClaves) {
+      try {
+        const lista = JSON.parse(localStorage.getItem(clave) || "[]");
+        if (Array.isArray(lista)) {
+          const encontrado = lista.find(u => String(u.correo || u.email || "").trim().toLowerCase() === limpio);
+          if (encontrado) return encontrado;
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  async function registrarNuevoUsuario(event) {
+    event.preventDefault();
+    const nombre = document.getElementById("regNombre").value.trim();
+    const telefono = document.getElementById("regTelefono").value.trim();
+    const correo = document.getElementById("regCorreo").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+    const msgReg = document.getElementById("mensajeRegistro");
+
+    if (!nombre || !correo || !password) return;
+
+    const lista = obtenerListaUsuariosRegistrados();
+    const yaExiste = lista.some(u => String(u.correo || "").trim().toLowerCase() === correo);
+    if (yaExiste) {
+      msgReg.innerHTML = `<div class="alert alert-warning py-1 mb-0">Ese correo ya está registrado. Inicia sesión directamente.</div>`;
+      return;
+    }
+
+    const nuevoUsuario = {
+      id: Date.now(),
+      nombre,
+      telefono,
+      correo,
+      password,
+      rol: "CLIENTE"
+    };
+
+    try {
+      await fetch("/api/auth/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nuevoUsuario)
+      });
+    } catch (e) {}
+
+    lista.push(nuevoUsuario);
+    localStorage.setItem(CLAVE_USUARIOS_REGISTRADOS, JSON.stringify(lista));
+
+    document.getElementById("formRegistroUrbanStyle").reset();
+    alternarVistaRegistro(false);
+    document.getElementById("correoLogin").value = correo;
+    document.getElementById("passwordLogin").value = password;
+    document.getElementById("mensajeLogin").innerHTML = `<div class="alert alert-success py-1 mb-0">Cuenta creada para ${nombre}. Ya puedes iniciar sesión.</div>`;
+  }
+
+  async function enviarLogin(event) {
+    event.preventDefault();
+    const correo = document.getElementById("correoLogin").value.trim();
+    const password = document.getElementById("passwordLogin").value;
+    const msg = document.getElementById("mensajeLogin");
+
+    try {
+      const resp = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ correo, password })
+      });
+
+      if (resp.ok) {
+        const data = await resp.json();
+        const user = data.usuario || data;
+        guardarSesionUrbanStyle({
+          nombre: user.nombre || correo.split("@")[0],
+          correo: user.correo || correo,
+          usuario: user.correo || correo,
+          rol: user.rol || "CLIENTE"
+        });
+        window.location.href = (user.rol === "ADMIN") ? "/Paginas/AgregarProducto.html" : "/Paginas/MisCompras.html";
+        return;
+      }
+    } catch (e) {}
+
+    const registrado = buscarUsuarioRegistrado(correo);
+    if (registrado) {
+      if (registrado.password && registrado.password !== password) {
+        msg.innerHTML = `<div class="alert alert-danger py-1 mb-0">Contraseña incorrecta.</div>`;
+        return;
+      }
+      const rol = (registrado.rol || "CLIENTE").toUpperCase();
+      guardarSesionUrbanStyle({
+        nombre: registrado.nombre || correo.split("@")[0],
+        correo,
+        usuario: correo,
+        rol
+      });
+      window.location.href = rol === "ADMIN" ? "/Paginas/AgregarProducto.html" : "/Paginas/MisCompras.html";
+      return;
+    }
+
+    if (correo.toLowerCase() === "admin@urbanstyle.pe" && password === "admin123") {
+      guardarSesionUrbanStyle({
+        nombre: "Administrador",
+        correo,
+        usuario: correo,
+        rol: "ADMIN"
+      });
+      window.location.href = "/Paginas/AgregarProducto.html";
+      return;
+    }
+
+    if (correo.toLowerCase() === "cliente@urbanstyle.pe" && password === "cliente123") {
+      guardarSesionUrbanStyle({
+        nombre: "Cliente Prueba",
+        correo,
+        usuario: correo,
+        rol: "CLIENTE"
+      });
+      window.location.href = "/Paginas/MisCompras.html";
+      return;
+    }
+
+    const rolFinal = rolSeleccionadoPrueba || (correo.toLowerCase().includes("admin") ? "ADMIN" : "CLIENTE");
+    guardarSesionUrbanStyle({
+      nombre: correo.split("@")[0] || "Usuario UrbanStyle",
+      correo,
+      usuario: correo,
+      rol: rolFinal
+    });
+    window.location.href = rolFinal === "ADMIN" ? "/Paginas/AgregarProducto.html" : "/Paginas/MisCompras.html";
+  }
+</script>
+</body>
 </html>

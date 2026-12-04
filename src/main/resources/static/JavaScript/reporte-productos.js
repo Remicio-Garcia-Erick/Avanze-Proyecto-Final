@@ -1,158 +1,127 @@
-const tabla = document.getElementById("tablaProductos");
-const buscar = document.getElementById("buscarProducto");
-const filtroCategoria = document.getElementById("filtroCategoria");
-const filtroEstado = document.getElementById("filtroEstado");
-const total = document.getElementById("totalProductos");
+let productosReporte = [];
 
-let productos = [];
-let categorias = [];
+document.addEventListener("DOMContentLoaded", () => {
+    cargarReporteProductos();
 
-async function cargarReporte() {
+    document.getElementById("buscarProducto")?.addEventListener("input", renderizarTablaReporte);
+    document.getElementById("filtroCategoria")?.addEventListener("change", renderizarTablaReporte);
+    document.getElementById("filtroEstado")?.addEventListener("change", renderizarTablaReporte);
+    document.getElementById("btnExportarExcel")?.addEventListener("click", exportarReporteExcel);
+});
+
+async function cargarReporteProductos() {
+    const tbody = document.getElementById("tablaProductos");
     try {
-        const [resProductos, resCategorias] = await Promise.all([
-            fetch("/api/productos"),
-            fetch("/api/categorias")
-        ]);
-
-        if (!resProductos.ok || !resCategorias.ok) {
-            throw new Error("No se pudo consultar PostgreSQL");
+        const resp = await fetch("/api/productos");
+        if (!resp.ok) throw new Error("No se pudieron cargar los productos.");
+        productosReporte = await resp.json();
+        llenarCategoriasFiltro();
+        renderizarTablaReporte();
+    } catch (err) {
+        if (tbody) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger">${err.message}</td></tr>`;
         }
-
-        productos = await resProductos.json();
-        categorias = await resCategorias.json();
-
-        filtroCategoria.replaceChildren(
-            new Option("Todas las categorías", "")
-        );
-
-        categorias.forEach(c => {
-            filtroCategoria.add(
-                new Option(c.nombreCategoria, String(c.id))
-            );
-        });
-
-        mostrarProductos();
-
-    } catch (error) {
-        tabla.innerHTML = "";
-        const fila = tabla.insertRow();
-        const celda = fila.insertCell();
-        celda.colSpan = 5;
-        celda.textContent = error.message;
     }
 }
 
-function obtenerFiltrados() {
-    const texto = buscar.value.toLowerCase().trim();
-    const categoria = filtroCategoria.value;
-    const estado = filtroEstado.value;
+function llenarCategoriasFiltro() {
+    const select = document.getElementById("filtroCategoria");
+    if (!select) return;
 
-    return productos.filter(p => {
-        const coincideNombre =
-            (p.nombreProducto || "").toLowerCase().includes(texto);
+    const categorias = new Set();
+    productosReporte.forEach((p) => {
+        const cat = p.nombreCategoria || resolverCategoriaPorId(p.idCategoria);
+        if (cat) categorias.add(cat);
+    });
 
-        const coincideCategoria =
-            !categoria || String(p.idCategoria) === categoria;
-
-        const coincideEstado =
-            !estado ||
-            (estado === "disponible" && Number(p.stock) > 0) ||
-            (estado === "agotado" && Number(p.stock) <= 0);
-
-        return coincideNombre && coincideCategoria && coincideEstado;
+    select.innerHTML = '<option value="">Todas las categorías</option>';
+    categorias.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat.toLowerCase();
+        opt.textContent = cat;
+        select.appendChild(opt);
     });
 }
 
-function mostrarProductos() {
-    const filtrados = obtenerFiltrados();
-
-    tabla.replaceChildren();
-
-    filtrados.forEach(p => {
-        const categoria = categorias.find(
-            c => String(c.id) === String(p.idCategoria)
-        );
-
-        const fila = tabla.insertRow();
-
-        const productoCelda = fila.insertCell();
-
-        const contenedor = document.createElement("div");
-        contenedor.className = "d-flex align-items-center gap-3";
-
-        if (p.imagen) {
-            const imagen = document.createElement("img");
-            imagen.src = p.imagen;
-            imagen.alt = p.nombreProducto || "Producto";
-            imagen.className = "imagen-producto";
-            contenedor.appendChild(imagen);
-        }
-
-        const nombre = document.createElement("span");
-        nombre.textContent = p.nombreProducto || "Sin nombre";
-        contenedor.appendChild(nombre);
-
-        productoCelda.appendChild(contenedor);
-
-        fila.insertCell().textContent =
-            categoria?.nombreCategoria || "Sin categoría";
-
-        fila.insertCell().textContent =
-            "S/ " + Number(p.precio || 0).toFixed(2);
-
-        fila.insertCell().textContent = p.stock ?? 0;
-
-        const estadoCelda = fila.insertCell();
-        const etiqueta = document.createElement("span");
-
-        const disponible = Number(p.stock) > 0;
-
-        etiqueta.className = disponible
-            ? "estado-disponible"
-            : "estado-agotado";
-
-        etiqueta.textContent = disponible
-            ? "Disponible"
-            : "Agotado";
-
-        estadoCelda.appendChild(etiqueta);
-    });
-
-    total.textContent = `${filtrados.length} productos encontrados`;
+function resolverCategoriaPorId(idCat) {
+    if (idCat === 1 || idCat === "1") return "Hombre";
+    if (idCat === 2 || idCat === "2") return "Mujer";
+    if (idCat === 3 || idCat === "3") return "Niños";
+    return "General";
 }
 
-buscar.addEventListener("input", mostrarProductos);
-filtroCategoria.addEventListener("change", mostrarProductos);
-filtroEstado.addEventListener("change", mostrarProductos);
+function renderizarTablaReporte() {
+    const tbody = document.getElementById("tablaProductos");
+    const totalTexto = document.getElementById("totalProductos");
+    if (!tbody) return;
 
-document.getElementById("btnExportarExcel")
-    .addEventListener("click", async () => {
-        try {
-            const respuesta = await fetch(
-                "/api/admin/reportes/productos/excel",
-                { credentials: "same-origin" }
-            );
+    const texto = (document.getElementById("buscarProducto")?.value || "").toLowerCase().trim();
+    const catFiltro = (document.getElementById("filtroCategoria")?.value || "").toLowerCase().trim();
+    const estadoFiltro = (document.getElementById("filtroEstado")?.value || "").toLowerCase().trim();
 
-            if (!respuesta.ok) {
-                throw new Error("HTTP " + respuesta.status);
-            }
+    const filtrados = productosReporte.filter((p) => {
+        const nombre = (p.nombreProducto || p.nombre || "").toLowerCase();
+        const tienda = (p.tiendaGamarra || "").toLowerCase();
+        const categoria = (p.nombreCategoria || resolverCategoriaPorId(p.idCategoria)).toLowerCase();
+        const stock = Number(p.stock ?? 0);
+        const estado = stock > 0 ? "disponible" : "agotado";
 
-            const archivo = await respuesta.blob();
-            const url = URL.createObjectURL(archivo);
-
-            const enlace = document.createElement("a");
-            enlace.href = url;
-            enlace.download = "reporte_productos.xlsx";
-
-            document.body.appendChild(enlace);
-            enlace.click();
-            enlace.remove();
-
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-        } catch (error) {
-            alert("No se pudo exportar: " + error.message);
-        }
+        if (texto && !nombre.includes(texto) && !tienda.includes(texto)) return false;
+        if (catFiltro && categoria !== catFiltro) return false;
+        if (estadoFiltro && estado !== estadoFiltro) return false;
+        return true;
     });
 
-cargarReporte();
+    tbody.innerHTML = "";
+    if (filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No hay productos que coincidan con el filtro.</td></tr>';
+    } else {
+        filtrados.forEach((p) => {
+            const stock = Number(p.stock ?? 0);
+            const disponible = stock > 0;
+            const nombre = p.nombreProducto || p.nombre || "Producto";
+            const categoria = p.nombreCategoria || resolverCategoriaPorId(p.idCategoria);
+            const precio = Number(p.precio ?? 0).toFixed(2);
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>
+                    <div class="d-flex align-items-center gap-2">
+                        ${p.imagen ? `<img src="${p.imagen}" alt="${nombre}" class="imagen-producto">` : ""}
+                        <div>
+                            <div class="fw-bold">${nombre}</div>
+                            <small class="text-muted">${p.tiendaGamarra || "Gamarra Central"}</small>
+                        </div>
+                    </div>
+                </td>
+                <td>${categoria}</td>
+                <td>S/ ${precio}</td>
+                <td>${stock}</td>
+                <td><span class="${disponible ? "estado-disponible" : "estado-agotado"}">${disponible ? "Disponible" : "Agotado"}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    if (totalTexto) {
+        totalTexto.textContent = `Total de productos mostrados: ${filtrados.length} de ${productosReporte.length}`;
+    }
+}
+
+async function exportarReporteExcel() {
+    try {
+        const resp = await fetch("/api/productos/exportar-excel");
+        if (!resp.ok) throw new Error("No se pudo generar el archivo Excel.");
+        const blob = await resp.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "reporte_productos_urbanstyle.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+    } catch (err) {
+        alert(err.message);
+    }
+}

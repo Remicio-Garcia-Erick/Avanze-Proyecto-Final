@@ -1,521 +1,197 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <title>Ofertas Especiales - UrbanStyle</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../CSS/estilos.css">
-    <style>
-        #catalogo-ofertas {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            width: 100% !important;
-            justify-content: center !important;
-        }
-
-        .producto {
-            background: #2c221e !important;
-            color: white !important;
-            border: 4px solid #5a4033 !important;
-            border-radius: 8px !important;
-            padding: 15px !important;
-            margin: 10px auto !important;
-            text-align: center !important;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3) !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-            width: 100% !important;
-            max-width: 280px !important;
-            min-width: 220px !important;
-            height: auto !important;
-            position: relative;
-        }
-
-        .producto img {
-            width: 100% !important;
-            height: 260px !important;
-            object-fit: cover !important;
-            border-radius: 4px !important;
-        }
-
-        /* Estilo tipo Falabella para etiquetas de descuento */
-        .badge-oferta {
-            position: absolute;
-            top: 22px;
-            left: 22px;
-            background-color: #d9534f;
-            color: white;
-            font-weight: bold;
-            font-size: 0.85rem;
-            padding: 4px 8px;
-            border-radius: 4px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            z-index: 10;
-        }
-
-        .precio-normal {
-            text-decoration: line-through;
-            color: #adb5bd !important;
-            font-size: 0.95rem;
-            margin-bottom: 0;
-        }
-
-        .precio-oferta {
-            color: #ffc107 !important;
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        #notificacion-tienda {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-            display: none;
-            min-width: 280px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Ofertas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #e11d48;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .card-oferta {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-oferta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+    .img-oferta {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f3f4f6;
+    }
+  </style>
 </head>
+<body>
 
-<body class="fondos">
-
-<!-- Notificación flotante -->
-<div id="notificacion-tienda" class="alert alert-success alert-dismissible fade show shadow-lg" role="alert">
-    <span id="notificacion-mensaje"></span>
-    <button type="button" class="btn-close" onclick="ocultarNotificacion()"></button>
-</div>
-
-<header>
-    <h1>Ofertas Especiales - UrbanStyle</h1>
-</header>
-<hr>
-
-<nav>
-    <a href="../index.html">Inicio</a>
-    <a href="Ofertas.html">Ofertas</a>
-    <a href="ServiciosDeEntrega.html">Servicios De Entrega</a>
-    <a href="Ropa.html">Ropa</a>
-    <a href="Contactos.html">Contactos</a>
-    
-    <ul style="display: inline; padding: 0; margin: 0;">
-        <li class="nav-item ms-lg-3 separacion" style="list-style: none; display: inline-block;">
-            <div id="contenedor-usuario">
-                <a class="btn btn-outline-light btn-sm px-3 py-2 fw-semibold" href="login.html">
-                    Iniciar Sesión / Registrarse
-                </a>
-            </div>
-        </li>
-    </ul>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuOfertas">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuOfertas">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link active fw-semibold text-danger" href="/Paginas/Ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/MisCompras.html">Mis Compras</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/MisCompras.html#servicio-contactos">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-primary" href="/Paginas/VendeConNosotros.html">Vende en UrbanStyle</a></li>
+      </ul>
+    </div>
+  </div>
 </nav>
-<hr>
 
-<!-- Botón Flotante del Carrito -->
-<button
-        class="btn btn-dark position-fixed bottom-0 end-0 m-4 rounded-circle shadow-lg p-3 d-flex align-items-center justify-content-center"
-        type="button" data-bs-toggle="offcanvas" data-bs-target="#carritoOffcanvas" aria-controls="carritoOffcanvas"
-        style="z-index: 1050; width: 90px; height: 90px; font-size: 40px;">
-    🛒
-</button>
-
-<!-- Panel Lateral del Carrito (Offcanvas) -->
-<div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas" aria-labelledby="carritoOffcanvasLabel">
-    <div class="offcanvas-header bg-dark text-white">
-        <h5 class="offcanvas-title" id="carritoOffcanvasLabel">Tu Carrito de Compras</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+<main class="container my-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h1 class="h3 fw-bold mb-1 text-danger">Ofertas y Promociones</h1>
+      <p class="small text-muted mb-0">Prendas con descuento activo configuradas en la tienda.</p>
     </div>
-    <div class="offcanvas-body d-flex flex-column justify-content-between">
-        <div>
-            <div id="lista-carrito" class="list-group mb-3">
-                <p class="text-muted text-center">El carrito está vacío.</p>
-            </div>
-            <hr>
-            <div class="d-flex justify-content-between mb-3 fs-5">
-                <strong>Total:</strong>
-                <span id="carrito-total" class="fw-bold text-success">S/ 0.00</span>
-            </div>
-        </div>
+    <span class="badge bg-danger" id="contadorOfertas">0 ofertas</span>
+  </div>
 
-        <button class="btn btn-success btn-lg w-100 mt-3" onclick="abrirModalPago()">
-            💳 Continuar con el Pago
-        </button>
-    </div>
-</div>
+  <div class="row g-4" id="grillaOfertas"></div>
+</main>
 
-<!-- Modal para Confirmación de Pago -->
-<div class="modal fade" id="modalPago" tabindex="-1" aria-labelledby="modalPagoLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content text-dark">
-            <div class="modal-header bg-dark text-white">
-                <h5 class="modal-title" id="modalPagoLabel">🛒 Resumen y Detalles de Envío</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="alert alert-info text-center">
-                    <h6 class="mb-1">Total a pagar:</h6>
-                    <h2 id="montoModalPago" class="fw-bold text-success m-0">S/ 0.00</h2>
-                </div>
+<footer class="bg-white border-top py-3 mt-5">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
+    <span>UrbanStyle · Soporte: soporte@urbanstyle.pe · +51 987 654 321</span>
+    <a href="/Paginas/MisCompras.html#servicio-contactos" class="text-dark fw-semibold text-decoration-none">Servicio de contactos</a>
+  </div>
+</footer>
 
-                <form id="formCheckout">
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Nombre de quien recibe:</label>
-                        <input type="text" id="nombreEnvio" class="form-control" placeholder="Ej. Juan Pérez" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Correo de contacto:</label>
-                        <input type="email" id="correoEnvio" class="form-control" placeholder="ejemplo@correo.com" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Dirección de envío:</label>
-                        <input type="text" id="direccionEnvio" class="form-control" placeholder="Ej. Av. Larco 123" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Teléfono de contacto:</label>
-                        <input type="text" id="telefonoEnvio" class="form-control" placeholder="Ej. 987654321" required>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-success px-4" onclick="finalizarCompraExitosa()">Confirmar y Guardar Pedido</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<section style="padding:24px">
-    <h2>Descuentos Imperdibles</h2>
-    <p class="text-center text-muted">Aprovecha nuestras rebajas exclusivas por tiempo limitado.</p>
-    <div id="catalogo-ofertas" class="contenedor-productos row"></div>
-</section>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
 <script>
-    const catalogoOfertas = document.getElementById("catalogo-ofertas");
+  const IMGS_OFE = {
+    Polo: "/Imagenes/polo-basico.png",
+    Pantalon: "/Imagenes/pantalon-drill.png",
+    Chaqueta: "/Imagenes/chaqueta-urbana.png",
+    Chompa: "/Imagenes/chompa-tejida.png"
+  };
 
-    function obtenerClaveCarrito() {
-        const usuario = JSON.parse(sessionStorage.getItem("urbanstyle_usuario") || "null");
-        const correo = usuario?.correo || usuario?.email || "invitado";
-        return "carrito_" + correo;
+  let productosOfertas = [];
+
+  function penO(v) {
+    return `S/ ${Number(v || 0).toFixed(2)}`;
+  }
+
+  function extraerPublicoO(p) {
+    const m = String(p?.descripcion || "").match(/^\[(Hombre|Mujer|Niño|Niña|Unisex)\]\s*/i);
+    return m ? m[1] : (p?.publico || "Unisex");
+  }
+
+  function obtenerImgO(p) {
+    if (p?.imagen && String(p.imagen).trim() !== "") return String(p.imagen).trim();
+    return IMGS_OFE[p?.tipo] || "/Imagenes/polo-basico.png";
+  }
+
+  function obtenerPrecioOfertaO(p) {
+    const base = Number(p.precio || 0);
+    const pct = Number(p.porcentajeOferta || 15);
+    return Number((base * (1 - pct / 100)).toFixed(2));
+  }
+
+  function agregarDesdeOfertas(idx) {
+    const prod = window.__ofertasFiltradas?.[idx];
+    if (!prod || typeof agregarAlCarritoUsuarioActual !== "function") return;
+    agregarAlCarritoUsuarioActual({
+      ...prod,
+      precio: obtenerPrecioOfertaO(prod)
+    }, 1);
+  }
+
+  function pintarOfertas() {
+    const listaNormalizada = typeof aplicarOfertasYEdicionesUrbanStyle === "function"
+      ? aplicarOfertasYEdicionesUrbanStyle(productosOfertas)
+      : productosOfertas;
+
+    const enOferta = listaNormalizada.filter(p => Boolean(p.enOferta));
+    window.__ofertasFiltradas = enOferta;
+
+    document.getElementById("contadorOfertas").textContent = `${enOferta.length} ${enOferta.length === 1 ? "oferta" : "ofertas"}`;
+
+    const grilla = document.getElementById("grillaOfertas");
+    if (enOferta.length === 0) {
+      grilla.innerHTML = `<div class="col-12"><div class="bg-white border rounded-3 p-4 text-center text-muted small">No hay prendas en oferta en este momento.</div></div>`;
+      return;
     }
 
-    function mostrarNotificacion(mensaje, tipo = "success") {
-        const noti = document.getElementById("notificacion-tienda");
-        const msgSpan = document.getElementById("notificacion-mensaje");
-        if (!noti || !msgSpan) return;
-        noti.className = `alert alert-${tipo} alert-dismissible fade show shadow-lg`;
-        msgSpan.textContent = mensaje;
-        noti.style.display = "block";
-        setTimeout(() => { ocultarNotificacion(); }, 3500);
-    }
+    grilla.innerHTML = enOferta.map((p, idx) => {
+      const base = Number(p.precio || 0);
+      const pct = Number(p.porcentajeOferta || 15);
+      const precioFinal = obtenerPrecioOfertaO(p);
 
-    function ocultarNotificacion() {
-        const noti = document.getElementById("notificacion-tienda");
-        if (noti) noti.style.display = "none";
-    }
-
-    function renderizarEstadoUsuario() {
-        const contenedor = document.getElementById("contenedor-usuario");
-        if (!contenedor) return;
-        const usuario = JSON.parse(sessionStorage.getItem("urbanstyle_usuario") || "null");
-
-        if (usuario && (usuario.nombre || usuario.correo || usuario.email)) {
-            const nombreMostrar = usuario.nombre || (usuario.correo || usuario.email).split("@")[0];
-            contenedor.innerHTML = `
-                <div class="dropdown d-inline-block">
-                    <button class="btn btn-outline-light btn-sm dropdown-toggle px-3 py-2 fw-semibold" type="button" data-bs-toggle="dropdown">
-                        👤 Hola, ${nombreMostrar}
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-                        <li><a class="dropdown-item text-danger" href="#" onclick="cerrarSesion()">Cerrar Sesión</a></li>
-                    </ul>
+      return `
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="card-oferta h-100 d-flex flex-column">
+            <div class="position-relative">
+              <img src="${obtenerImgO(p)}" alt="${p.nombreProducto || "Oferta"}" class="img-oferta" />
+              <span class="badge bg-danger position-absolute top-0 start-0 m-2">-${pct}%</span>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+              <div>
+                <div class="small text-muted">${p.tipo || "Prenda"} · ${extraerPublicoO(p)}</div>
+                <div class="fw-bold mt-1">${p.nombreProducto || "Prenda UrbanStyle"}</div>
+                <div class="small text-muted">${p.microempresa || "UrbanStyle"}</div>
+              </div>
+              <div class="mt-3">
+                <div>
+                  <span class="text-muted text-decoration-line-through small me-1">${penO(base)}</span>
+                  <span class="fw-bold fs-6 text-danger">${penO(precioFinal)}</span>
                 </div>
-            `;
-        }
-    }
+                <button type="button" class="btn btn-danger btn-sm w-100 mt-2 fw-semibold" onclick="agregarDesdeOfertas(${idx})">Comprar con descuento</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 
-    function cerrarSesion() {
-        sessionStorage.removeItem("urbanstyle_usuario");
-        window.location.reload();
-    }
-
-    async function cargarOfertas() {
-        if (!catalogoOfertas) return;
-
-        try {
-            const respuesta = await fetch("/api/productos");
-            if (!respuesta.ok) throw new Error("No se pudieron cargar las ofertas");
-
-            const productos = await respuesta.json();
-            catalogoOfertas.replaceChildren();
-
-            const ofertas = productos.filter(p => p.enOferta === true || p.enOferta === 1);
-
-            if (ofertas.length === 0) {
-                catalogoOfertas.innerHTML = '<p class="text-center text-muted fs-5">No hay ofertas disponibles en este momento.</p>';
-                return;
-            }
-
-            for (const p of ofertas) {
-                const col = document.createElement("div");
-                col.className = "col-md-3 mb-4 d-flex justify-content-center";
-
-                const card = document.createElement("div");
-                card.className = "producto";
-
-                const badge = document.createElement("div");
-                badge.className = "badge-oferta";
-                badge.textContent = "-25%";
-                card.appendChild(badge);
-
-                const contenidoCard = document.createElement("div");
-
-                if (p.imagen) {
-                    const img = document.createElement("img");
-                    img.src = p.imagen;
-                    img.alt = p.nombreProducto || "Producto en oferta";
-                    contenidoCard.appendChild(img);
-                }
-
-                const nombre = document.createElement("h3");
-                nombre.textContent = p.nombreProducto;
-                contenidoCard.appendChild(nombre);
-
-                const descripcion = document.createElement("p");
-                descripcion.className = "descripcion-producto";
-                descripcion.textContent = p.descripcion || "Sin descripción disponible";
-                contenidoCard.appendChild(descripcion);
-
-                const precioActual = Number(p.precio);
-                const precioNormalVal = precioActual * 1.33;
-
-                const pNormal = document.createElement("p");
-                pNormal.className = "precio-normal";
-                pNormal.textContent = "Antes: S/ " + precioNormalVal.toFixed(2);
-                contenidoCard.appendChild(pNormal);
-
-                const pOferta = document.createElement("p");
-                pOferta.className = "precio-oferta";
-                pOferta.textContent = "Oferta: S/ " + precioActual.toFixed(2);
-                contenidoCard.appendChild(pOferta);
-
-                card.appendChild(contenidoCard);
-
-                const carritoBtn = document.createElement("button");
-                carritoBtn.type = "button";
-                carritoBtn.className = "btn btn-primary w-100 mt-2 btn-agregar-carrito";
-                carritoBtn.textContent = "Agregar al carrito";
-
-                carritoBtn.addEventListener("click", () => {
-                    agregarAlCarrito({
-                        id: p.id,
-                        nombreProducto: p.nombreProducto,
-                        precio: precioActual,
-                        imagen: p.imagen || ""
-                    });
-                });
-
-                card.appendChild(carritoBtn);
-                col.appendChild(card);
-                catalogoOfertas.appendChild(col);
-            }
-
-        } catch (error) {
-            catalogoOfertas.textContent = error.message;
-        }
-    }
-
-    function agregarAlCarrito(producto) {
-        const clave = obtenerClaveCarrito();
-        let itemsCarrito = JSON.parse(localStorage.getItem(clave)) || [];
-        
-        const index = itemsCarrito.findIndex(item => item.id === producto.id);
-        if (index !== -1) {
-            itemsCarrito[index].cantidad = (itemsCarrito[index].cantidad || 1) + 1;
+  async function cargarOfertas() {
+    const locales = JSON.parse(localStorage.getItem("urbanstyle_productos_locales") || "[]");
+    try {
+      const resp = await fetch("/api/productos");
+      if (resp.ok) {
+        const api = await resp.json();
+        if (Array.isArray(api) && api.length > 0) {
+          productosOfertas = api;
         } else {
-            producto.cantidad = 1;
-            itemsCarrito.push(producto);
+          productosOfertas = locales;
         }
-
-        localStorage.setItem(clave, JSON.stringify(itemsCarrito));
-        mostrarCarrito();
-        mostrarNotificacion(`🛒 "${producto.nombreProducto}" agregado al carrito.`);
+      } else {
+        productosOfertas = locales;
+      }
+    } catch (e) {
+      productosOfertas = locales;
     }
+    pintarOfertas();
+  }
 
-    function mostrarCarrito() {
-        const lista = document.getElementById("lista-carrito");
-        const totalSpan = document.getElementById("carrito-total");
-        if (!lista) return;
-
-        const clave = obtenerClaveCarrito();
-        let items = JSON.parse(localStorage.getItem(clave)) || [];
-
-        if (items.length === 0) {
-            lista.innerHTML = '<p class="text-muted text-center">El carrito está vacío.</p>';
-            if (totalSpan) totalSpan.textContent = "S/ 0.00";
-            return;
-        }
-
-        lista.innerHTML = "";
-        let total = 0;
-
-        items.forEach((item, index) => {
-            const cantidad = item.cantidad || 1;
-            const subtotal = Number(item.precio) * cantidad;
-            total += subtotal;
-
-            const div = document.createElement("div");
-            div.className = "list-group-item d-flex justify-content-between align-items-center mb-2 shadow-sm rounded";
-
-            const infoDiv = document.createElement("div");
-            infoDiv.innerHTML = `<h6 class="mb-0 fw-bold">${item.nombreProducto}</h6><small class="text-muted">S/ ${Number(item.precio).toFixed(2)} c/u</small>`;
-
-            const actionsDiv = document.createElement("div");
-            actionsDiv.className = "d-flex align-items-center gap-1";
-
-            const btnMenos = document.createElement("button");
-            btnMenos.className = "btn btn-sm btn-outline-secondary px-2 py-0";
-            btnMenos.textContent = "-";
-            btnMenos.onclick = () => cambiarCantidad(index, -1);
-
-            const spanCant = document.createElement("span");
-            spanCant.className = "fw-bold px-1";
-            spanCant.textContent = cantidad;
-
-            const btnMas = document.createElement("button");
-            btnMas.className = "btn btn-sm btn-outline-secondary px-2 py-0";
-            btnMas.textContent = "+";
-            btnMas.onclick = () => cambiarCantidad(index, 1);
-
-            const btnEliminar = document.createElement("button");
-            btnEliminar.className = "btn btn-sm btn-danger ms-2 py-0 px-2";
-            btnEliminar.textContent = "✕";
-            btnEliminar.onclick = () => eliminarDelCarrito(index);
-
-            actionsDiv.append(btnMenos, spanCant, btnMas, btnEliminar);
-            div.append(infoDiv, actionsDiv);
-            lista.appendChild(div);
-        });
-
-        if (totalSpan) {
-            totalSpan.textContent = "S/ " + total.toFixed(2);
-        }
-    }
-
-    function cambiarCantidad(index, cambio) {
-        const clave = obtenerClaveCarrito();
-        let items = JSON.parse(localStorage.getItem(clave)) || [];
-        if (items[index]) {
-            items[index].cantidad = (items[index].cantidad || 1) + cambio;
-            if (items[index].cantidad <= 0) {
-                items.splice(index, 1);
-            }
-            localStorage.setItem(clave, JSON.stringify(items));
-            mostrarCarrito();
-        }
-    }
-
-    function eliminarDelCarrito(index) {
-        const clave = obtenerClaveCarrito();
-        let items = JSON.parse(localStorage.getItem(clave)) || [];
-        items.splice(index, 1);
-        localStorage.setItem(clave, JSON.stringify(items));
-        mostrarCarrito();
-    }
-
-    function abrirModalPago() {
-        const claveCarrito = obtenerClaveCarrito();
-        let items = JSON.parse(localStorage.getItem(claveCarrito)) || [];
-
-        if (items.length === 0) {
-            mostrarNotificacion("El carrito está vacío.", "warning");
-            return;
-        }
-
-        let total = items.reduce((sum, item) => sum + (Number(item.precio) * (item.cantidad || 1)), 0);
-        document.getElementById("montoModalPago").textContent = "S/ " + total.toFixed(2);
-
-        const usuarioLogueado = JSON.parse(sessionStorage.getItem("urbanstyle_usuario") || "null");
-        if (usuarioLogueado) {
-            document.getElementById("nombreEnvio").value = usuarioLogueado.nombre || usuarioLogueado.nombreUsuario || "";
-            document.getElementById("correoEnvio").value = usuarioLogueado.correo || usuarioLogueado.email || "";
-            document.getElementById("direccionEnvio").value = usuarioLogueado.direccion || usuarioLogueado.direccionEnvio || "";
-            document.getElementById("telefonoEnvio").value = usuarioLogueado.telefono || usuarioLogueado.telefonoEnvio || "";
-        }
-
-        const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('carritoOffcanvas'));
-        if (offcanvas) offcanvas.hide();
-
-        const modalPago = new bootstrap.Modal(document.getElementById('modalPago'));
-        modalPago.show();
-    }
-
-    async function finalizarCompraExitosa() {
-        const nombre = document.getElementById('nombreEnvio').value;
-        const correo = document.getElementById('correoEnvio').value;
-        const direccion = document.getElementById('direccionEnvio').value;
-        const telefono = document.getElementById('telefonoEnvio').value;
-
-        if (!nombre || !correo || !direccion || !telefono) {
-            mostrarNotificacion('Por favor completa todos los campos de envío.', 'warning');
-            return;
-        }
-
-        let usuarioLogueado = JSON.parse(sessionStorage.getItem("urbanstyle_usuario") || "{}");
-        usuarioLogueado.nombre = nombre;
-        usuarioLogueado.correo = correo;
-        usuarioLogueado.direccion = direccion;
-        usuarioLogueado.telefono = telefono;
-        sessionStorage.setItem("urbanstyle_usuario", JSON.stringify(usuarioLogueado));
-
-        const claveCarrito = obtenerClaveCarrito();
-        let items = JSON.parse(localStorage.getItem(claveCarrito)) || [];
-
-        let total = items.reduce((sum, item) => sum + (Number(item.precio) * (item.cantidad || 1)), 0);
-
-        const datosPedido = {
-            correoUsuario: correo,
-            nombreEnvio: nombre,
-            direccionEnvio: direccion,
-            telefonoEnvio: telefono,
-            total: total,
-            detalles: items.map(item => ({
-                idProducto: item.id,
-                nombreProducto: item.nombreProducto,
-                cantidad: item.cantidad || 1,
-                precioUnitario: Number(item.precio)
-            }))
-        };
-
-        try {
-            const respuesta = await fetch('/api/pedidos/crear', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(datosPedido)
-            });
-
-            if (!respuesta.ok) throw new Error("No se pudo registrar el pedido.");
-
-            const modalElement = document.getElementById('modalPago');
-            const modalPago = bootstrap.Modal.getInstance(modalElement);
-            if (modalPago) modalPago.hide();
-
-            localStorage.removeItem(claveCarrito);
-            mostrarCarrito();
-            mostrarNotificacion('🎉 ¡Pedido registrado y guardado con éxito!', 'success');
-        } catch (error) {
-            mostrarNotificacion("Error: " + error.message, "danger");
-        }
-    }
-
-    renderizarEstadoUsuario();
-    cargarOfertas();
-    mostrarCarrito();
+  window.addEventListener("storage", pintarOfertas);
+  window.addEventListener("pageshow", pintarOfertas);
+  document.addEventListener("DOMContentLoaded", cargarOfertas);
 </script>
-
 </body>
 </html>

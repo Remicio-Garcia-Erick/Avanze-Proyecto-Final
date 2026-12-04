@@ -1,4 +1,10 @@
 package com.urbanstyle.repository;
+
 import com.urbanstyle.entity.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
-public interface UsuarioRepository extends JpaRepository<Usuario,Integer> { java.util.Optional<Usuario> findByCorreo(String correo); boolean existsByCorreo(String correo);}
+import java.util.Optional;
+
+public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
+    Optional<Usuario> findByCorreoIgnoreCase(String correo);
+    boolean existsByCorreoIgnoreCase(String correo);
+}

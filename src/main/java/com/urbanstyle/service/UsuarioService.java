@@ -1,64 +1,43 @@
 package com.urbanstyle.service;
 
-import com.urbanstyle.dto.AuthDtos.*;
 import com.urbanstyle.entity.Usuario;
 import com.urbanstyle.repository.UsuarioRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UsuarioService {
 
-    private final UsuarioRepository repo;
-    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository repo) {
-        this.repo = repo;
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public Respuesta registrar(Registro dto) {
-        if (repo.existsByCorreo(dto.correo()))
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Correo ya registrado");
-        
-        Usuario u = new Usuario();
-        u.setNombre(dto.nombre());
-        u.setApellido(dto.apellido());
-        u.setCorreo(dto.correo());
-        u.setRol("CLIENTE");
-        // Guardamos la contraseña encriptada por seguridad
-        u.setContrasena(encoder.encode(dto.contrasena()));
-        u.setTelefono(dto.telefono());
-        u.setDireccion(dto.direccion());
-        
-        u = repo.save(u);
-        return respuesta(u);
-    }
-
-    public Respuesta ingresar(Login dto) {
-        Usuario u = repo.findByCorreo(dto.correo())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas"));
-
-        boolean passwordValida = false;
-
-        // Comprobamos si la contraseña en BD está encriptada con BCrypt o está en texto plano
-        if (u.getContrasena().startsWith("$2a$") || u.getContrasena().startsWith("$2b$")) {
-            passwordValida = encoder.matches(dto.contrasena(), u.getContrasena());
-        } else {
-            passwordValida = u.getContrasena().equals(dto.contrasena());
+    public Usuario registrar(Usuario usuario) {
+        if (usuario.getCorreo() == null || usuario.getCorreo().isBlank()) {
+            throw new IllegalArgumentException("El correo es obligatorio");
         }
-
-        if (!passwordValida) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales incorrectas");
+        if (usuarioRepository.existsByCorreoIgnoreCase(usuario.getCorreo().trim())) {
+            throw new IllegalArgumentException("El correo ya está registrado");
         }
-
-        return respuesta(u);
+        usuario.setCorreo(usuario.getCorreo().trim());
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+        if (usuario.getRol() == null || usuario.getRol().isBlank()) {
+            usuario.setRol("CLIENTE");
+        }
+        return usuarioRepository.save(usuario);
     }
 
-    private Respuesta respuesta(Usuario u) {
-        return new Respuesta(u.getId(), u.getNombre(), u.getApellido(), u.getCorreo(), u.getRol());
+    public Optional<Usuario> login(String correo, String password) {
+        if (correo == null || password == null) {
+            return Optional.empty();
+        }
+        return usuarioRepository.findByCorreoIgnoreCase(correo.trim())
+            .filter(u -> passwordEncoder.matches(password, u.getPassword()));
     }
 }

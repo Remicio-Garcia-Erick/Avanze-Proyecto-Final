@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Aprobación de Prendas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .box-admin {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .thumb-admin {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <div class="collapse navbar-collapse" id="menuAprobAdmin">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold solo-admin" href="/Paginas/AgregarProducto.html">Gestión Productos</a></li>
+        <li class="nav-item"><a class="nav-link active fw-semibold solo-admin" href="/Paginas/AdminProductos.html">Aprobaciones</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold solo-admin" href="/Paginas/ReporteProductos.html">Reportes</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small fw-semibold text-muted" id="nombreUsuarioNav"></span>
+        <button type="button" class="btn btn-outline-dark btn-sm" onclick="cerrarSesionUrbanStyle()">Salir</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Revisión y Aprobación de Prendas</h1>
+      <p class="small text-muted mb-0">Aprueba o rechaza propuestas enviadas por microempresas.</p>
+    </div>
+    <span class="badge bg-dark" id="badgePendientes">0 pendientes</span>
+  </div>
+
+  <section class="box-admin p-4">
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Img</th>
+            <th>Prenda</th>
+            <th>Microempresa</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th class="text-end">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyAprobaciones"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
+<script>
+  exigirSoloAdminUrbanStyle();
+
+  let prendasAprobacion = [];
+
+  async function cargarAprobaciones() {
+    const locales = JSON.parse(localStorage.getItem("urbanstyle_productos_locales") || "[]");
+    try {
+      const resp = await fetch("/api/productos");
+      if (resp.ok) {
+        const api = await resp.json();
+        prendasAprobacion = Array.isArray(api) && api.length > 0 ? api : locales;
+      } else {
+        prendasAprobacion = locales;
+      }
+    } catch (e) {
+      prendasAprobacion = locales;
+    }
+    renderizarAprobaciones();
+  }
+
+  function cambiarEstadoPrenda(idx, nuevoEstado) {
+    const item = prendasAprobacion[idx];
+    if (!item) return;
+    item.estadoAprobacion = nuevoEstado;
+    localStorage.setItem("urbanstyle_productos_locales", JSON.stringify(prendasAprobacion));
+    renderizarAprobaciones();
+  }
+
+  function renderizarAprobaciones() {
+    const pendientes = prendasAprobacion.filter(p => String(p.estadoAprobacion || "APROBADO").toUpperCase() === "PENDIENTE");
+    document.getElementById("badgePendientes").textContent = `${pendientes.length} pendientes`;
+
+    const tbody = document.getElementById("tbodyAprobaciones");
+    if (prendasAprobacion.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">No hay prendas registradas.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = prendasAprobacion.map((p, idx) => {
+      const estado = String(p.estadoAprobacion || "APROBADO").toUpperCase();
+      const badgeClass = estado === "APROBADO" ? "bg-success" : (estado === "RECHAZADO" ? "bg-danger" : "bg-warning text-dark");
+      return `
+        <tr>
+          <td><img src="${p.imagen || "/Imagenes/polo-basico.png"}" alt="${p.nombreProducto || "Prenda"}" class="thumb-admin" /></td>
+          <td class="fw-semibold">${p.nombreProducto || "Prenda"}</td>
+          <td>${p.microempresa || "UrbanStyle"}</td>
+          <td>S/ ${Number(p.precio || 0).toFixed(2)}</td>
+          <td><span class="badge ${badgeClass}">${estado}</span></td>
+          <td class="text-end">
+            <button type="button" class="btn btn-success btn-sm me-1" onclick="cambiarEstadoPrenda(${idx}, 'APROBADO')">Aprobar</button>
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="cambiarEstadoPrenda(${idx}, 'RECHAZADO')">Rechazar</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  cargarAprobaciones();
+</script>
+</body>
+</html>

@@ -1,90 +1,57 @@
 package com.urbanstyle.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
-@Table(name = "usuario")
+@Table(name = "usuarios")
 public class Usuario {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_usuario")
-    private Integer id;
-    @Column(name = "nombre")
+    private Long id;
+
+    @NotBlank
     private String nombre;
-    @Column(name = "apellido")
+
     private String apellido;
-    @Column(name = "correo")
+
+    @Email
+    @NotBlank
+    @Column(unique = true, nullable = false)
     private String correo;
-    @Column(name = "contraseña")
-    private String contrasena;
-    @Column(name = "telefono")
-    private Integer telefono;
-    @Column(name = "direccion")
+
+    @NotBlank
+    @Column(nullable = false)
+    private String password;
+
+    private String telefono;
     private String direccion;
-    @Column(name = "rol")
+
+    @Column(nullable = false)
     private String rol = "CLIENTE";
 
-    public Integer getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
 
-    public String getNombre() {
-        return nombre;
-    }
+    public String getApellido() { return apellido; }
+    public void setApellido(String apellido) { this.apellido = apellido; }
 
-    public void setNombre(String value) {
-        this.nombre = value;
-    }
+    public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
 
-    public String getApellido() {
-        return apellido;
-    }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 
-    public void setApellido(String value) {
-        this.apellido = value;
-    }
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
 
-    public String getCorreo() {
-        return correo;
-    }
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
 
-    public void setCorreo(String value) {
-        this.correo = value;
-    }
-
-    public String getContrasena() {
-        return contrasena;
-    }
-
-    public void setContrasena(String value) {
-        this.contrasena = value;
-    }
-
-    public Integer getTelefono() {
-        return telefono;
-    }
-
-    public void setTelefono(Integer value) {
-        this.telefono = value;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public void setDireccion(String value) {
-        this.direccion = value;
-    }
-
-    public String getRol() {
-        return rol;
-    }
-
-    public void setRol(String rol) {
-        this.rol = rol;
-    }
+    public String getRol() { return rol; }
+    public void setRol(String rol) { this.rol = rol; }
 }

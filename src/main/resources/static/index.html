@@ -1,89 +1,378 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="es">
 <head>
-    <title>PROYECTO WEB</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="CSS/estilos.css">
-    <script>
-        function irCatalogo() {
-
-            let respuesta = confirm("¿Deseas ingresar al catálogo de UrbanStyle?");
-
-            if (respuesta) {
-                window.location.href = "Paginas/Ropa.html";
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Moda Urbana, Ofertas y Mayoristas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #e11d48;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .topbar {
+      background: #111827;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .hero-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      min-height: 340px;
+      background: #111827;
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(17,24,39,0.92) 0%, rgba(17,24,39,0.55) 60%, rgba(17,24,39,0.25) 100%);
+      display: flex;
+      align-items: center;
+      color: #fff;
+    }
+    .promo-card, .cat-card, .prod-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .promo-card:hover, .cat-card:hover, .prod-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+    .promo-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .cat-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .prod-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: #f3f4f6;
+    }
+    .badge-oferta {
+      background: var(--accent);
+      color: #fff;
+    }
+    .badge-publico {
+      background: #eef2ff;
+      color: #1e40af;
+      border: 1px solid #c7d2fe;
+    }
+    .precio-tachado {
+      text-decoration: line-through;
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+    footer {
+      background: #111827;
+      color: #d1d5db;
+    }
+  </style>
 </head>
+<body>
 
-<body class="inicio">
-    <video autoplay muted loop id="videoFondo">
-        <source src="Videos/FONDO.mp4" type="video/mp4">
-    </video>
-    <header>
-        <h1>UrbanStyle</h1>
-    </header>
-    <hr>
-    <nav>
-        <a href="index.html">Inicio</a>
-        <a href="Paginas/Ofertas.html">Ofertas</a>
-        <a href="Paginas/ServiciosDeEntrega.html">Servicios De Entrega</a>
-        <a href="Paginas/Ropa.html">Ropa</a>
-        <a href="Paginas/Contactos.html">Contactos</a>
-        <li class="nav-item ms-lg-3 separacion">
-            <a class="btn btn-outline-light btn-sm px-3 py-2 fw-semibold" href="Paginas/login.html">
-                Iniciar Sesión / Registrarse
-            </a>
-        </li>
-    </nav>
-    <hr>
-    <section>
-        <h2>Bienvenido a UrbanStyle</h2>
-        <p>La mejor moda urbana</p>
-    </section>
-    <hr>
-    <section>
-        <h2>¿Quiénes somos?</h2>
-        <p>UrbanStyle es una tienda de ropa urbana que ofrece las últimas tendencias en moda juvenil.
-            Nos enfocamos en brindar calidad, estilo y comodidad para nuestros clientes.</p>
-    </section>
-    <hr>
-    <section>
-        <h2>¿Por qué elegirnos?</h2>
-        <ul>
-            <li>Ropa de alta calidad</li>
-            <li>Precios accesibles</li>
-            <li>Envíos rápidos</li>
-            <li>Últimas tendencias</li>
-        </ul>
-    </section>
-    <hr>
-    <section>
-        <h2>Ofertas Especiales Cada Semana</h2>
-        <p>¡Aprovecha nuestros variados descuentos en todo tipo de ropa seleccionada!</p>
-        <button class="boton-catalogo" onclick="irCatalogo()">
-            Explorar catálogo
-        </button>
-    </section>
-    <footer>
-        <p>&copy; 2026 UrbanStyle - Todos los derechos reservados</p>
-        <p>Correo: urbanstyle@gmail.com</p>
-        <p>Teléfono: 987654321</p>
-    </footer>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
-        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-        crossorigin="anonymous"></script>
+<div class="topbar py-2">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span>Envíos a Lima Sur, Centro, Este, Oeste y Norte | Retiro en tienda y compras mayoristas</span>
+    <span>Pago seguro con Tarjeta, Yape y Plin</span>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-danger" href="/Paginas/Ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/MisCompras.html">Mis Compras</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-primary" href="/Paginas/VendeConNosotros.html">Vende en UrbanStyle</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="/Paginas/AgregarProducto.html" class="btn btn-outline-dark btn-sm">Panel Admin</a>
+        <a href="/Paginas/login.html" class="btn btn-dark btn-sm">Ingresar</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-4">
+
+  <section class="hero-banner mb-4">
+    <img src="/Imagenes/banner-urbano.jpg" alt="Campaña Urbana UrbanStyle" />
+    <div class="hero-overlay p-4 p-md-5">
+      <div style="max-width: 600px;">
+        <span class="badge bg-danger mb-2">Especial Ofertas &amp; Temporada</span>
+        <h1 class="display-5 fw-bold mb-2">Ofertas en polos, pantalones y moda urbana</h1>
+        <p class="lead fs-6 mb-4 text-light">
+          Encuentra descuentos especiales, compra por unidad o abastece tu tienda a precio mayorista para hombre, mujer, niño y niña.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/Paginas/Ofertas.html" class="btn btn-danger px-4 fw-semibold">Ver ofertas destacadas</a>
+          <a href="/Paginas/Ropa.html" class="btn btn-outline-light px-4 fw-semibold">Explorar catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-3 mb-5">
+    <div class="col-md-6">
+      <div class="promo-card">
+        <img src="/Imagenes/promo-temporada.jpg" alt="Promociones de temporada" />
+        <div class="p-3 d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="h6 fw-bold mb-1">Ofertas tipo retail en polos y pantalones</h2>
+            <p class="small text-muted mb-0">Precios rebajados y ahorro visible en prendas aprobadas.</p>
+          </div>
+          <a href="/Paginas/Ofertas.html" class="btn btn-sm btn-danger">Ver ofertas</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="promo-card">
+        <img src="/Imagenes/promo-mayorista.jpg" alt="Precios mayoristas" />
+        <div class="p-3 d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="h6 fw-bold mb-1">Precios por mayor</h2>
+            <p class="small text-muted mb-0">Abastece tu negocio con descuentos desde 12 unidades.</p>
+          </div>
+          <a href="/Paginas/Ropa.html?mayorista=1" class="btn btn-sm btn-dark">Comprar por mayor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Compra por público</h2>
+      <a href="/Paginas/Ropa.html" class="small text-decoration-none fw-semibold">Ver todo →</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?publico=Hombre" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/publico-hombre.jpg" alt="Ropa para Hombre" />
+            <div class="p-3 fw-bold">Hombre</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?publico=Mujer" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/publico-mujer.jpg" alt="Ropa para Mujer" />
+            <div class="p-3 fw-bold">Mujer</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?publico=Ni%C3%B1o" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/publico-nino.jpg" alt="Ropa para Niño" />
+            <div class="p-3 fw-bold">Niño</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?publico=Ni%C3%B1a" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/publico-nina.jpg" alt="Ropa para Niña" />
+            <div class="p-3 fw-bold">Niña</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Categorías principales</h2>
+      <a href="/Paginas/Ropa.html" class="small text-decoration-none fw-semibold">Ver todo →</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?tipo=Polo" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/polo-basico.png" alt="Polos" />
+            <div class="p-3 fw-semibold">Polos</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?tipo=Pantalon" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/pantalon-drill.png" alt="Pantalones" />
+            <div class="p-3 fw-semibold">Pantalones</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?tipo=Chaqueta" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/chaqueta-urbana.png" alt="Chaquetas" />
+            <div class="p-3 fw-semibold">Chaquetas</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="/Paginas/Ropa.html?tipo=Chompa" class="text-decoration-none text-dark">
+          <div class="cat-card text-center">
+            <img src="/Imagenes/chompa-tejida.png" alt="Chompas" />
+            <div class="p-3 fw-semibold">Chompas</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 fw-bold mb-0">Destacados y ofertas del catálogo</h2>
+      <a href="/Paginas/Ofertas.html" class="btn btn-sm btn-danger">Ver todas las ofertas</a>
+    </div>
+    <div id="gridDestacados" class="row g-3"></div>
+  </section>
+
+</main>
+
+<footer class="py-4 mt-5">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+    <span>© 2026 UrbanStyle | Moda y Marketplace Textil</span>
+    <span>Lima, Perú · Tarjeta, Yape y Plin</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
+<script>
+  const IMAGEN_POR_TIPO = {
+    Polo: "/Imagenes/polo-basico.png",
+    Pantalon: "/Imagenes/pantalon-drill.png",
+    Chaqueta: "/Imagenes/chaqueta-urbana.png",
+    Chompa: "/Imagenes/chompa-tejida.png"
+  };
+
+  function extraerPublico(prod) {
+    const desc = String(prod.descripcion || "");
+    const match = desc.match(/^\[(Hombre|Mujer|Niño|Niña|Unisex)\]\s*/i);
+    if (match) {
+      const val = match[1].toLowerCase();
+      if (val === "hombre") return "Hombre";
+      if (val === "mujer") return "Mujer";
+      if (val === "niño") return "Niño";
+      if (val === "niña") return "Niña";
+      return "Unisex";
+    }
+    return "Unisex";
+  }
+
+  function limpiarDescripcion(desc) {
+    return String(desc || "").replace(/^\[(Hombre|Mujer|Niño|Niña|Unisex)\]\s*/i, "").trim();
+  }
+
+  function resolverImagen(prod) {
+    if (prod && typeof prod.imagen === "string" && prod.imagen.trim() !== "") {
+      return prod.imagen.trim();
+    }
+    return IMAGEN_POR_TIPO[prod?.tipo] || "/Imagenes/polo-basico.png";
+  }
+
+  function calcularPreciosRetail(prod) {
+    const base = Number(prod.precio || 0);
+    const enOferta = Boolean(prod.enOferta);
+    const precioFinal = enOferta ? Number((base * 0.85).toFixed(2)) : base;
+    const precioAntes = enOferta ? base : null;
+    const pct = enOferta && base > 0 ? Math.round(((base - precioFinal) / base) * 100) : 0;
+    const mayor = Number(prod.precioMayorista || (precioFinal * 0.85) || 0);
+    const minMay = Number(prod.cantidadMinimaMayorista || 12);
+    return { enOferta, precioFinal, precioAntes, pct, mayor, minMay };
+  }
+
+  async function cargarDestacados() {
+    const cont = document.getElementById("gridDestacados");
+    try {
+      const resp = await fetch("/api/productos");
+      if (!resp.ok) throw new Error("Error al consultar productos");
+      const lista = await resp.json();
+      const aprobados = (Array.isArray(lista) ? lista : []).filter(
+        p => (p.estadoAprobacion || "APROBADO").toUpperCase() === "APROBADO"
+      );
+      const ordenados = [...aprobados].sort((a, b) => Number(Boolean(b.enOferta)) - Number(Boolean(a.enOferta))).slice(0, 4);
+
+      if (ordenados.length === 0) {
+        cont.innerHTML = `<div class="col-12"><div class="alert alert-light border">Aún no hay prendas aprobadas para mostrar.</div></div>`;
+        return;
+      }
+
+      cont.innerHTML = ordenados.map(p => {
+        const publico = extraerPublico(p);
+        const descLimpia = limpiarDescripcion(p.descripcion);
+        const pr = calcularPreciosRetail(p);
+
+        return `
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="prod-card h-100 d-flex flex-column">
+              <img src="${resolverImagen(p)}" alt="${p.nombreProducto || "Prenda"}" />
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center gap-1 mb-1">
+                  <span class="small text-muted">${p.tipo || "Prenda"} · ${p.microempresa || "UrbanStyle"}</span>
+                  <span class="badge badge-publico">${publico}</span>
+                </div>
+                <h3 class="h6 fw-bold mb-1">${p.nombreProducto || "Prenda UrbanStyle"}</h3>
+                ${descLimpia ? `<p class="small text-muted mb-2">${descLimpia}</p>` : ""}
+                <div class="mt-auto">
+                  ${pr.enOferta ? `
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span class="precio-tachado">S/ ${pr.precioAntes.toFixed(2)}</span>
+                      <span class="badge badge-oferta">-${pr.pct}% OFERTA</span>
+                    </div>
+                  ` : ""}
+                  <div class="fw-bold fs-5 ${pr.enOferta ? "text-danger" : ""}">S/ ${pr.precioFinal.toFixed(2)}</div>
+                  <div class="small text-muted mb-2">Mayorista (mín. ${pr.minMay}): S/ ${pr.mayor.toFixed(2)}</div>
+                  <a href="${pr.enOferta ? "/Paginas/Ofertas.html" : `/Paginas/Ropa.html?publico=${encodeURIComponent(publico)}`}" class="btn btn-sm ${pr.enOferta ? "btn-danger" : "btn-dark"} w-100">
+                    ${pr.enOferta ? "Ver oferta" : "Ver en catálogo"}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    } catch (e) {
+      cont.innerHTML = `<div class="col-12"><div class="alert alert-warning py-2">No se pudieron cargar los destacados en este momento.</div></div>`;
+    }
+  }
+
+  cargarDestacados();
+</script>
 </body>
-
 </html>

@@ -1,31 +1,37 @@
 package com.urbanstyle.controller;
 
+import com.urbanstyle.dto.PedidoRequest;
 import com.urbanstyle.entity.Pedido;
 import com.urbanstyle.service.PedidoService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/pedidos")
 public class PedidoController {
 
-    @Autowired
-    private PedidoService pedidoService;
+    private final PedidoService pedidoService;
 
-    @PostMapping("/crear")
-    public ResponseEntity<?> crearPedido(@RequestBody Pedido pedido) {
+    public PedidoController(PedidoService pedidoService) {
+        this.pedidoService = pedidoService;
+    }
+
+    @PostMapping({"/crear", ""})
+    public ResponseEntity<?> crearPedido(@RequestBody PedidoRequest request) {
         try {
-            Pedido nuevoPedido = pedidoService.guardarPedido(pedido);
-            return ResponseEntity.ok(nuevoPedido);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body("Error: " + e.getMessage());
+            Pedido creado = pedidoService.crearPedido(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(creado);
+        } catch (RuntimeException ex) {
+            return ResponseEntity.badRequest().body(Map.of("mensaje", ex.getMessage()));
         }
     }
 
-    @GetMapping("/usuario/{correo}")
-    public List<Pedido> listarPorUsuario(@PathVariable String correo) {
-        return pedidoService.obtenerPedidosPorCorreo(correo);
+    @GetMapping
+    public ResponseEntity<List<Pedido>> listarPedidos(@RequestParam(required = false) String correo) {
+        return ResponseEntity.ok(pedidoService.listarPedidos(correo));
     }
 }

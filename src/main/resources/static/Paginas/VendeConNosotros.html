@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Vende con Nosotros</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #e11d48;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .topbar {
+      background: #111827;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .hero-seller {
+      background: linear-gradient(120deg, #111827 0%, #1f2937 65%, #374151 100%);
+      color: #fff;
+      border-radius: 16px;
+    }
+    .step-card, .form-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .preview-prenda {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar py-2">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span>Portal de Microempresas y Talleres Textiles | Hombre, Mujer, Niño, Niña y Unisex</span>
+    <a href="/Paginas/Ropa.html" class="text-warning text-decoration-none fw-semibold">
+      ← Volver al catálogo
+    </a>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuVende">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuVende">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-danger" href="/Paginas/Ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/MisCompras.html">Mis Compras</a></li>
+        <li class="nav-item"><a class="nav-link active fw-semibold text-primary" href="/Paginas/VendeConNosotros.html">Vende en UrbanStyle</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="/Paginas/Ropa.html" class="btn btn-outline-dark btn-sm">Ver tienda</a>
+        <a href="/Paginas/login.html" class="btn btn-dark btn-sm">Ingresar</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-4">
+
+  <section class="hero-seller p-4 p-md-5 mb-4">
+    <span class="badge bg-danger mb-2">Marketplace B2B &amp; B2C</span>
+    <h1 class="display-6 fw-bold mb-2">Súmate como microempresa a UrbanStyle</h1>
+    <p class="text-light mb-0" style="max-width: 720px;">
+      Apartado exclusivo para microempresas y talleres de ropa para hombre, mujer, niño, niña y unisex. Sube la foto de tu prenda desde tu PC junto con tallas, colores y precios unitario/mayorista para revisión antes de publicarse.
+    </p>
+  </section>
+
+  <section class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="step-card p-4 h-100">
+        <h2 class="h6 fw-bold">1. Datos de tu microempresa</h2>
+        <p class="small text-muted mb-0">
+          Registra el nombre de tu taller o marca, tu galería y el público objetivo de la prenda.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="step-card p-4 h-100">
+        <h2 class="h6 fw-bold">2. Foto, tallas, colores y precios</h2>
+        <p class="small text-muted mb-0">
+          Al elegir tu foto se sube automáticamente al servidor; define precio unitario, mayorista, stock y variantes.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="step-card p-4 h-100">
+        <h2 class="h6 fw-bold">3. Aprobación y publicación</h2>
+        <p class="small text-muted mb-0">
+          La prenda se guarda en estado PENDIENTE hasta que sea aprobada para el catálogo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-panel p-4 mb-4">
+    <h2 class="h4 fw-bold mb-1">Registrar prenda de microempresa</h2>
+    <p class="small text-muted mb-4">
+      Completa el formulario para enviar una prenda a revisión en UrbanStyle.
+    </p>
+
+    <form id="formPropuestaMicroempresa" onsubmit="enviarPropuesta(event)">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Microempresa / Marca</label>
+          <input type="text" id="microempresa" class="form-control form-control-sm" placeholder="Ej. Gamarra Mayorista" required />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Tienda / Galería</label>
+          <input type="text" id="tiendaGamarra" class="form-control form-control-sm" placeholder="Ej. Galería Azul" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Público / Segmento</label>
+          <select id="publico" class="form-select form-select-sm" required>
+            <option value="Hombre">Hombre</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Niño">Niño</option>
+            <option value="Niña">Niña</option>
+            <option value="Unisex">Unisex</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Tipo de prenda</label>
+          <select id="tipo" class="form-select form-select-sm" required>
+            <option value="Polo">Polo</option>
+            <option value="Pantalon">Pantalon</option>
+            <option value="Chaqueta">Chaqueta</option>
+            <option value="Chompa">Chompa</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Nombre de la prenda</label>
+          <input type="text" id="nombreProducto" class="form-control form-control-sm" placeholder="Ej. Polo Algodón Reactivo 20/1" required />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Precio Unidad (S/)</label>
+          <input type="number" step="0.01" min="1" id="precio" class="form-control form-control-sm" placeholder="28.00" required />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Precio Mayor (S/)</label>
+          <input type="number" step="0.01" min="1" id="precioMayorista" class="form-control form-control-sm" placeholder="22.00" required />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Stock inicial</label>
+          <input type="number" min="1" id="stock" class="form-control form-control-sm" value="40" required />
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Tallas (separadas por coma)</label>
+          <input type="text" id="tallasDisponibles" class="form-control form-control-sm" value="S,M,L,XL" required />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Colores (separados por coma)</label>
+          <input type="text" id="coloresDisponibles" class="form-control form-control-sm" value="Negro,Blanco,Azul" required />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Mínimo mayorista</label>
+          <input type="number" min="2" id="cantidadMinimaMayorista" class="form-control form-control-sm" value="12" required />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Foto de la prenda (se sube automáticamente al servidor) *</label>
+          <div class="d-flex align-items-center gap-3">
+            <img id="previewFotoVende" src="" alt="Vista previa" class="preview-prenda" />
+            <div class="flex-grow-1">
+              <input type="file" id="archivoFotoVende" accept="image/*" class="form-control form-control-sm" onchange="subirArchivoVende(this)" required />
+              <div id="estadoSubidaVende" class="form-text">Elige una imagen desde tu computadora; se subirá automáticamente.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Descripción</label>
+          <input type="text" id="descripcion" class="form-control form-control-sm" placeholder="Ej. Tela suave, buen acabado, apta para venta minorista y mayorista." />
+        </div>
+
+        <div class="col-12">
+          <div class="alert alert-light border small mb-3">
+            <strong>Condición de publicación (modelo marketplace):</strong> Subir prendas no tiene costo fijo por adelantado; la prenda pasa primero por revisión de calidad y, una vez aprobada y vendida, aplica una comisión acordada por venta concretada.
+          </div>
+          <button type="submit" class="btn btn-dark btn-sm px-4 py-2 fw-semibold">Enviar propuesta</button>
+          <div id="mensajeEnvio" class="small mt-2"></div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
+<script>
+  let urlImagenSubidaVende = "";
+  let subiendoImagenVende = false;
+
+  async function subirArchivoVende(input) {
+    const estadoEl = document.getElementById("estadoSubidaVende");
+    const archivo = input.files && input.files[0];
+    if (!archivo) {
+      urlImagenSubidaVende = "";
+      document.getElementById("previewFotoVende").src = "";
+      estadoEl.className = "form-text";
+      estadoEl.textContent = "Elige una imagen desde tu computadora; se subirá automáticamente.";
+      return;
+    }
+
+    document.getElementById("previewFotoVende").src = URL.createObjectURL(archivo);
+    subiendoImagenVende = true;
+    estadoEl.className = "form-text text-primary fw-semibold";
+    estadoEl.textContent = "Subiendo imagen al servidor...";
+
+    const formData = new FormData();
+    formData.append("archivo", archivo);
+
+    try {
+      const resp = await fetch("/api/productos/upload-imagen", {
+        method: "POST",
+        body: formData
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.url) {
+        urlImagenSubidaVende = "";
+        estadoEl.className = "form-text text-danger fw-semibold";
+        estadoEl.textContent = data.error || `Error al subir imagen (${resp.status}).`;
+      } else {
+        urlImagenSubidaVende = data.url;
+        document.getElementById("previewFotoVende").src = data.url;
+        estadoEl.className = "form-text text-success fw-semibold";
+        estadoEl.textContent = `Imagen subida: ${data.url}`;
+      }
+    } catch (e) {
+      urlImagenSubidaVende = "";
+      estadoEl.className = "form-text text-danger fw-semibold";
+      estadoEl.textContent = "Error de red al subir la imagen.";
+    } finally {
+      subiendoImagenVende = false;
+    }
+  }
+
+  function armarDescripcionConPublico(publico, textoDesc) {
+    const limpio = String(textoDesc || "").replace(/^\[(Hombre|Mujer|Niño|Niña|Unisex)\]\s*/i, "").trim();
+    return limpio ? `[${publico}] ${limpio}` : `[${publico}]`;
+  }
+
+  async function enviarPropuesta(event) {
+    event.preventDefault();
+    const msg = document.getElementById("mensajeEnvio");
+
+    if (subiendoImagenVende) {
+      msg.innerHTML = `<div class="alert alert-info py-2 mb-0">Espera a que termine de subir la imagen...</div>`;
+      return;
+    }
+
+    if (!urlImagenSubidaVende) {
+      msg.innerHTML = `<div class="alert alert-warning py-2 mb-0">Selecciona una imagen de tu PC para que se suba antes de enviar la propuesta.</div>`;
+      return;
+    }
+
+    const tipo = document.getElementById("tipo").value;
+    const publico = document.getElementById("publico").value;
+
+    const payload = {
+      microempresa: document.getElementById("microempresa").value.trim(),
+      tiendaGamarra: document.getElementById("tiendaGamarra").value.trim(),
+      tipo,
+      nombreProducto: document.getElementById("nombreProducto").value.trim(),
+      precio: Number(document.getElementById("precio").value || 0),
+      precioMayorista: Number(document.getElementById("precioMayorista").value || 0),
+      stock: Number(document.getElementById("stock").value || 1),
+      tallasDisponibles: document.getElementById("tallasDisponibles").value.trim(),
+      coloresDisponibles: document.getElementById("coloresDisponibles").value.trim(),
+      cantidadMinimaMayorista: Number(document.getElementById("cantidadMinimaMayorista").value || 12),
+      descripcion: armarDescripcionConPublico(publico, document.getElementById("descripcion").value),
+      imagen: urlImagenSubidaVende,
+      estadoAprobacion: "PENDIENTE",
+      enOferta: false
+    };
+
+    try {
+      const resp = await fetch("/api/productos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!resp.ok) {
+        msg.innerHTML = `<div class="alert alert-danger py-2 mb-0">No se pudo enviar la propuesta (código ${resp.status}). Verifica la conexión con el servidor.</div>`;
+        return;
+      }
+
+      msg.innerHTML = `<div class="alert alert-success py-2 mb-0">Propuesta (${publico}) enviada en estado <strong>PENDIENTE</strong>. Un administrador deberá aprobarla antes de mostrarla en el catálogo.</div>`;
+      document.getElementById("formPropuestaMicroempresa").reset();
+      urlImagenSubidaVende = "";
+      document.getElementById("previewFotoVende").src = "";
+      const estadoEl = document.getElementById("estadoSubidaVende");
+      estadoEl.className = "form-text";
+      estadoEl.textContent = "Elige una imagen desde tu computadora; se subirá automáticamente.";
+      document.getElementById("publico").value = "Hombre";
+      document.getElementById("stock").value = "40";
+      document.getElementById("tallasDisponibles").value = "S,M,L,XL";
+      document.getElementById("coloresDisponibles").value = "Negro,Blanco,Azul";
+      document.getElementById("cantidadMinimaMayorista").value = "12";
+    } catch (e) {
+      msg.innerHTML = `<div class="alert alert-danger py-2 mb-0">Error de red al enviar la propuesta.</div>`;
+    }
+  }
+</script>
+</body>
+</html>

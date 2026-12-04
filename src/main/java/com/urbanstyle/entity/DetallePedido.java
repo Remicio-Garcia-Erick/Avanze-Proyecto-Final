@@ -1,70 +1,49 @@
 package com.urbanstyle.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
-@Table(name = "detallepedido")
+@Table(name = "detalle_pedidos")
 public class DetallePedido {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_detalle_pedido")
-    private Integer id;
-    @Column(name = "cantidad")
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_pedido", nullable = false)
+    @JsonIgnore
+    private Pedido pedido;
+
+    @Column(name = "id_producto", nullable = false)
+    private Long idProducto;
+
+    @Column(name = "nombre_producto")
+    private String nombreProducto;
+
+    @Column(nullable = false)
     private Integer cantidad;
-    @Column(name = "precio_unitario")
-    private Double precioUnitario;
-    @Column(name = "subtotal")
-    private java.math.BigDecimal subtotal;
-    @Column(name = "id_pedido")
-    private Integer idPedido;
-    @Column(name = "id_producto")
-    private Integer idProducto;
 
-    public Integer getId() {
-        return id;
-    }
+    @Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
+    private BigDecimal precioUnitario;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public Integer getCantidad() {
-        return cantidad;
-    }
+    public Pedido getPedido() { return pedido; }
+    public void setPedido(Pedido pedido) { this.pedido = pedido; }
 
-    public void setCantidad(Integer value) {
-        this.cantidad = value;
-    }
+    public Long getIdProducto() { return idProducto; }
+    public void setIdProducto(Long idProducto) { this.idProducto = idProducto; }
 
-    public Double getPrecioUnitario() {
-        return precioUnitario;
-    }
+    public String getNombreProducto() { return nombreProducto; }
+    public void setNombreProducto(String nombreProducto) { this.nombreProducto = nombreProducto; }
 
-    public void setPrecioUnitario(Double value) {
-        this.precioUnitario = value;
-    }
+    public Integer getCantidad() { return cantidad; }
+    public void setCantidad(Integer cantidad) { this.cantidad = cantidad; }
 
-    public java.math.BigDecimal getSubtotal() {
-        return subtotal;
-    }
-
-    public void setSubtotal(java.math.BigDecimal value) {
-        this.subtotal = value;
-    }
-
-    public Integer getIdPedido() {
-        return idPedido;
-    }
-
-    public void setIdPedido(Integer value) {
-        this.idPedido = value;
-    }
-
-    public Integer getIdProducto() {
-        return idProducto;
-    }
-
-    public void setIdProducto(Integer value) {
-        this.idProducto = value;
-    }
+    public BigDecimal getPrecioUnitario() { return precioUnitario; }
+    public void setPrecioUnitario(BigDecimal precioUnitario) { this.precioUnitario = precioUnitario; }
 }

@@ -2,7 +2,6 @@ package com.urbanstyle.service;
 
 import com.urbanstyle.entity.Producto;
 import com.urbanstyle.repository.ProductoRepository;
-
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
@@ -14,100 +13,51 @@ import java.util.List;
 @Service
 public class ReporteProductoService {
 
-    private final ProductoRepository repository;
+    private final ProductoRepository productoRepository;
 
-    public ReporteProductoService(ProductoRepository repository) {
-        this.repository = repository;
+    public ReporteProductoService(ProductoRepository productoRepository) {
+        this.productoRepository = productoRepository;
     }
 
     public byte[] generarExcel() throws IOException {
+        List<Producto> productos = productoRepository.findAll();
 
-        List<Producto> productos = repository.findAll();
+        try (Workbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            Sheet sheet = workbook.createSheet("Productos");
 
-        try (Workbook workbook = new XSSFWorkbook();
-             ByteArrayOutputStream salida = new ByteArrayOutputStream()) {
+            CellStyle headerStyle = workbook.createCellStyle();
+            Font font = workbook.createFont();
+            font.setBold(true);
+            headerStyle.setFont(font);
 
-            Sheet hoja = workbook.createSheet("Productos");
-
-            String[] encabezados = {
-                    "ID", "Producto", "Descripción",
-                    "Categoría ID", "Tienda ID",
-                    "Precio", "Stock", "Estado"
-            };
-
-            Row encabezado = hoja.createRow(0);
-
-            CellStyle estiloEncabezado = workbook.createCellStyle();
-            Font fuente = workbook.createFont();
-            fuente.setBold(true);
-            estiloEncabezado.setFont(fuente);
-
-            for (int i = 0; i < encabezados.length; i++) {
-                Cell celda = encabezado.createCell(i);
-                celda.setCellValue(encabezados[i]);
-                celda.setCellStyle(estiloEncabezado);
+            String[] headers = {"ID", "Producto", "Tienda / Galería", "Categoría", "Tipo", "Precio", "Stock", "Estado"};
+            Row headerRow = sheet.createRow(0);
+            for (int i = 0; i < headers.length; i++) {
+                Cell cell = headerRow.createCell(i);
+                cell.setCellValue(headers[i]);
+                cell.setCellStyle(headerStyle);
             }
 
-            int fila = 1;
-
+            int rowIdx = 1;
             for (Producto p : productos) {
-
-                Row row = hoja.createRow(fila++);
-
-                row.createCell(0).setCellValue(
-                        p.getId() == null ? 0 : p.getId()
-                );
-
-                row.createCell(1).setCellValue(
-                        p.getNombreProducto() == null
-                                ? "" : p.getNombreProducto()
-                );
-
-                row.createCell(2).setCellValue(
-                        p.getDescripcion() == null
-                                ? "" : p.getDescripcion()
-                );
-
-                row.createCell(3).setCellValue(
-                        p.getIdCategoria() == null
-                                ? 0 : p.getIdCategoria()
-                );
-
-                row.createCell(4).setCellValue(
-                        p.getIdTienda() == null
-                                ? 0 : p.getIdTienda()
-                );
-
-                row.createCell(5).setCellValue(
-                        p.getPrecio() == null
-                                ? 0 : p.getPrecio()
-                );
-
-                int stock = p.getStock() == null
-                        ? 0 : p.getStock();
-
+                Row row = sheet.createRow(rowIdx++);
+                row.createCell(0).setCellValue(p.getId() != null ? p.getId() : 0);
+                row.createCell(1).setCellValue(p.getNombreProducto() != null ? p.getNombreProducto() : "");
+                row.createCell(2).setCellValue(p.getTiendaGamarra() != null ? p.getTiendaGamarra() : "Gamarra Central");
+                row.createCell(3).setCellValue(p.getNombreCategoria() != null ? p.getNombreCategoria() : "");
+                row.createCell(4).setCellValue(p.getTipo() != null ? p.getTipo() : "");
+                row.createCell(5).setCellValue(p.getPrecio() != null ? p.getPrecio().doubleValue() : 0.0);
+                int stock = p.getStock() != null ? p.getStock() : 0;
                 row.createCell(6).setCellValue(stock);
-
-                row.createCell(7).setCellValue(
-                        stock > 0 ? "Disponible" : "Agotado"
-                );
+                row.createCell(7).setCellValue(stock > 0 ? "Disponible" : "Agotado");
             }
 
-            hoja.setAutoFilter(
-                    new org.apache.poi.ss.util.CellRangeAddress(
-                            0, Math.max(0, fila - 1), 0, 7
-                    )
-            );
-
-            hoja.createFreezePane(0, 1);
-
-            for (int i = 0; i < encabezados.length; i++) {
-                hoja.autoSizeColumn(i);
+            for (int i = 0; i < headers.length; i++) {
+                sheet.autoSizeColumn(i);
             }
 
-            workbook.write(salida);
-
-            return salida.toByteArray();
+            workbook.write(out);
+            return out.toByteArray();
         }
     }
 }

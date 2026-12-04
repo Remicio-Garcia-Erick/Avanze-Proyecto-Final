@@ -1,102 +1,144 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Editar producto - UrbanStyle</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-    <style>
-        [hidden] {
-            display: none !important;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Editar Producto</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .edit-box {
+      max-width: 640px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+  </style>
 </head>
-<body class="bg-light">
+<body>
 
-<main class="container py-5">
-    <h2>Editar producto</h2>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <div class="collapse navbar-collapse" id="menuEditarProd">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold solo-admin" href="/Paginas/AgregarProducto.html">Gestión Productos</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold solo-admin" href="/Paginas/AdminProductos.html">Aprobaciones</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold solo-admin" href="/Paginas/ReporteProductos.html">Reportes</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small fw-semibold text-muted" id="nombreUsuarioNav"></span>
+        <button type="button" class="btn btn-outline-dark btn-sm" onclick="cerrarSesionUrbanStyle()">Salir</button>
+      </div>
+    </div>
+  </div>
+</nav>
 
-    <form id="formProducto" class="card p-4">
-        <input class="form-control mb-3" name="nombreProducto"
-               placeholder="Nombre del producto" required maxlength="100">
+<main class="container my-4 d-flex justify-content-center">
+  <div class="edit-box p-4 w-100">
+    <h1 class="h4 fw-bold mb-1">Editar producto</h1>
+    <p class="small text-muted mb-3">Actualiza datos, precios o estado de oferta de una prenda.</p>
 
-        <textarea class="form-control mb-3" name="descripcion"
-                  placeholder="Descripción" maxlength="255"></textarea>
+    <form id="formEditarProducto" onsubmit="guardarEdicionProducto(event)">
+      <div class="mb-3">
+        <label class="form-label small fw-semibold">Seleccionar prenda</label>
+        <select id="selectProductoEditar" class="form-select form-select-sm" onchange="cargarDatosEnFormulario()"></select>
+      </div>
 
-        <input class="form-control mb-3" type="number"
-               name="precio" step="0.01" min="0"
-               placeholder="Precio" required>
+      <div class="mb-2">
+        <label class="form-label small fw-semibold">Nombre del producto</label>
+        <input type="text" id="editNombre" class="form-control form-control-sm" required />
+      </div>
 
-        <input class="form-control mb-3" type="number"
-               name="stock" min="0" step="1"
-               placeholder="Stock" required>
-
-        <input class="form-control mb-3" name="imagen"
-               placeholder="URL de imagen">
-
-        <h5>Categoría</h5>
-
-        <select id="categoriaSelect" name="idCategoria" class="form-select mb-2" required>
-            <option value="">Selecciona una categoría</option>
-            <option value="1">Hombre</option>
-            <option value="2">Mujer</option>
-            <option value="3">Niños</option>
-            <option value="nueva">+ Crear nueva categoría</option>
-        </select>
-
-        <div id="nuevaCategoria" class="border rounded p-3 mb-3" hidden>
-            <input class="form-control mb-2"
-                   id="nombreCategoria"
-                   placeholder="Nombre de categoría">
-
-            <textarea class="form-control"
-                      id="descripcionCategoria"
-                      placeholder="Descripción de categoría"></textarea>
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Precio unitario (S/)</label>
+          <input type="number" step="0.01" min="0.50" id="editPrecio" class="form-control form-control-sm" required />
         </div>
-
-        <h5>Tienda</h5>
-
-        <select id="tiendaSelect" class="form-select mb-2">
-            <option value="">Selecciona una tienda</option>
-            <option value="nueva">+ Crear nueva tienda</option>
-        </select>
-
-        <div id="nuevaTienda" class="border rounded p-3 mb-3" hidden>
-            <input class="form-control mb-2"
-                   id="nombreTienda"
-                   placeholder="Nombre de tienda">
-
-            <input class="form-control mb-2"
-                   id="direccionTienda"
-                   placeholder="Dirección">
-
-            <input class="form-control mb-2"
-                   id="telefonoTienda"
-                   type="number"
-                   placeholder="Teléfono">
-
-            <input class="form-control"
-                   id="correoTienda"
-                   type="email"
-                   placeholder="Correo">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Precio mayorista (S/)</label>
+          <input type="number" step="0.01" min="0.50" id="editMayorista" class="form-control form-control-sm" />
         </div>
+      </div>
 
-        <!-- Casilla para marcar el producto como oferta -->
-        <div class="mb-3 form-check text-start">
-            <input type="checkbox" class="form-check-input" id="enOferta">
-            <label class="form-check-label fw-bold" for="enOferta">Marcar como Producto en Oferta</label>
-        </div>
+      <div class="form-check mb-3">
+        <input type="checkbox" class="form-check-input" id="editOferta" />
+        <label class="form-check-label small" for="editOferta">En oferta (-15% retail)</label>
+      </div>
 
-        <button class="btn btn-success" type="submit">
-            Guardar cambios
-        </button>
+      <button type="submit" class="btn btn-dark btn-sm px-4 fw-semibold">Guardar cambios</button>
+      <div id="mensajeEditar" class="small mt-2"></div>
     </form>
-
-    <a href="/Paginas/Ropa.html" class="btn btn-secondary mt-3">
-        Volver
-    </a>
+  </div>
 </main>
 
-<script src="../JavaScript/producto-form.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
+<script>
+  exigirSoloAdminUrbanStyle();
+
+  let itemsEditar = [];
+
+  async function iniciarEditor() {
+    const locales = JSON.parse(localStorage.getItem("urbanstyle_productos_locales") || "[]");
+    try {
+      const resp = await fetch("/api/productos");
+      if (resp.ok) {
+        const api = await resp.json();
+        itemsEditar = Array.isArray(api) && api.length > 0 ? api : locales;
+      } else {
+        itemsEditar = locales;
+      }
+    } catch (e) {
+      itemsEditar = locales;
+    }
+
+    const select = document.getElementById("selectProductoEditar");
+    select.innerHTML = itemsEditar.map((p, idx) => `<option value="${idx}">${p.nombreProducto || "Producto"} (${p.tipo || "Prenda"})</option>`).join("");
+    cargarDatosEnFormulario();
+  }
+
+  function cargarDatosEnFormulario() {
+    const idx = Number(document.getElementById("selectProductoEditar").value || 0);
+    const p = itemsEditar[idx];
+    if (!p) return;
+    document.getElementById("editNombre").value = p.nombreProducto || "";
+    document.getElementById("editPrecio").value = Number(p.precio || 0);
+    document.getElementById("editMayorista").value = Number(p.precioMayorista || (Number(p.precio || 0) * 0.8).toFixed(2));
+    document.getElementById("editOferta").checked = Boolean(p.enOferta);
+  }
+
+  function guardarEdicionProducto(event) {
+    event.preventDefault();
+    const idx = Number(document.getElementById("selectProductoEditar").value || 0);
+    const p = itemsEditar[idx];
+    if (!p) return;
+
+    p.nombreProducto = document.getElementById("editNombre").value.trim();
+    p.precio = Number(document.getElementById("editPrecio").value || 0);
+    p.precioMayorista = Number(document.getElementById("editMayorista").value || 0);
+    p.enOferta = document.getElementById("editOferta").checked;
+
+    localStorage.setItem("urbanstyle_productos_locales", JSON.stringify(itemsEditar));
+    document.getElementById("mensajeEditar").innerHTML = `<div class="alert alert-success py-1 mb-0">Cambios guardados.</div>`;
+  }
+
+  iniciarEditor();
+</script>
 </body>
 </html>

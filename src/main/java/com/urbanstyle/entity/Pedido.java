@@ -1,122 +1,85 @@
 package com.urbanstyle.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDate;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "pedido")
+@Table(name = "pedidos")
 public class Pedido {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_pedido")
-    private Integer id;
-    
-    @Column(name = "fecha_pedido")
-    private LocalDate fechaPedido;
-    
-    @Column(name = "total")
-    private Double total;
-    
-    @Column(name = "estado_pedido")
-    private Boolean estadoPedido;
-    
-    @Column(name = "id_usuario")
-    private Integer idUsuario;
+    private Long id;
 
-    @Column(name = "correo_usuario")
+    @Column(name = "id_usuario")
+    private Long idUsuario;
+
+    @Column(name = "correo_usuario", nullable = false)
     private String correoUsuario;
 
-    @Column(name = "nombre_envio")
+    @Column(name = "nombre_envio", nullable = false)
     private String nombreEnvio;
 
-    @Column(name = "direccion_envio")
+    @Column(name = "direccion_envio", nullable = false)
     private String direccionEnvio;
 
-    @Column(name = "telefono_envio")
+    @Column(name = "telefono_envio", nullable = false)
     private String telefonoEnvio;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "id_pedido")
-    private List<DetallePedido> detalles;
+    @Column(name = "metodo_pago", nullable = false)
+    private String metodoPago;
 
-    public Integer getId() {
-        return id;
-    }
+    @Column(name = "referencia_pago")
+    private String referenciaPago;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal total;
 
-    public LocalDate getFechaPedido() {
-        return fechaPedido;
-    }
+    @Column(nullable = false)
+    private String estado = "CONFIRMADO";
 
-    public void setFechaPedido(LocalDate fechaPedido) {
-        this.fechaPedido = fechaPedido;
-    }
+    @Column(name = "fecha_pedido")
+    private LocalDateTime fechaPedido = LocalDateTime.now();
 
-    public Double getTotal() {
-        return total;
-    }
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<DetallePedido> detalles = new ArrayList<>();
 
-    public void setTotal(Double total) {
-        this.total = total;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public Boolean getEstadoPedido() {
-        return estadoPedido;
-    }
+    public Long getIdUsuario() { return idUsuario; }
+    public void setIdUsuario(Long idUsuario) { this.idUsuario = idUsuario; }
 
-    public void setEstadoPedido(Boolean estadoPedido) {
-        this.estadoPedido = estadoPedido;
-    }
+    public String getCorreoUsuario() { return correoUsuario; }
+    public void setCorreoUsuario(String correoUsuario) { this.correoUsuario = correoUsuario; }
 
-    public Integer getIdUsuario() {
-        return idUsuario;
-    }
+    public String getNombreEnvio() { return nombreEnvio; }
+    public void setNombreEnvio(String nombreEnvio) { this.nombreEnvio = nombreEnvio; }
 
-    public void setIdUsuario(Integer idUsuario) {
-        this.idUsuario = idUsuario;
-    }
+    public String getDireccionEnvio() { return direccionEnvio; }
+    public void setDireccionEnvio(String direccionEnvio) { this.direccionEnvio = direccionEnvio; }
 
-    public String getCorreoUsuario() {
-        return correoUsuario;
-    }
+    public String getTelefonoEnvio() { return telefonoEnvio; }
+    public void setTelefonoEnvio(String telefonoEnvio) { this.telefonoEnvio = telefonoEnvio; }
 
-    public void setCorreoUsuario(String correoUsuario) {
-        this.correoUsuario = correoUsuario;
-    }
+    public String getMetodoPago() { return metodoPago; }
+    public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
 
-    public String getNombreEnvio() {
-        return nombreEnvio;
-    }
+    public String getReferenciaPago() { return referenciaPago; }
+    public void setReferenciaPago(String referenciaPago) { this.referenciaPago = referenciaPago; }
 
-    public void setNombreEnvio(String nombreEnvio) {
-        this.nombreEnvio = nombreEnvio;
-    }
+    public BigDecimal getTotal() { return total; }
+    public void setTotal(BigDecimal total) { this.total = total; }
 
-    public String getDireccionEnvio() {
-        return direccionEnvio;
-    }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
 
-    public void setDireccionEnvio(String direccionEnvio) {
-        this.direccionEnvio = direccionEnvio;
-    }
+    public LocalDateTime getFechaPedido() { return fechaPedido; }
+    public void setFechaPedido(LocalDateTime fechaPedido) { this.fechaPedido = fechaPedido; }
 
-    public String getTelefonoEnvio() {
-        return telefonoEnvio;
-    }
-
-    public void setTelefonoEnvio(String telefonoEnvio) {
-        this.telefonoEnvio = telefonoEnvio;
-    }
-
-    public List<DetallePedido> getDetalles() {
-        return detalles;
-    }
-
-    public void setDetalles(List<DetallePedido> detalles) {
-        this.detalles = detalles;
-    }
+    public List<DetallePedido> getDetalles() { return detalles; }
+    public void setDetalles(List<DetallePedido> detalles) { this.detalles = detalles; }
 }

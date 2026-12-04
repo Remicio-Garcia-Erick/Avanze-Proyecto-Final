@@ -1,95 +1,354 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Finalizar Pago - UrbanStyle</title>
-    <!-- Bootstrap para que se vea ordenado y profesional -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanStyle | Pago y Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #111827;
+      --accent: #e11d48;
+      --surface: #f8fafc;
+      --border: #e5e7eb;
+    }
+    body {
+      background-color: var(--surface);
+      color: var(--primary);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .box-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .img-resumen {
+      width: 64px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f3f4f6;
+    }
+  </style>
 </head>
-<body class="bg-light">
+<body>
 
-    <div class="container mt-5">
-        <h2 class="mb-4 text-center">Resumen y Pago de tu Pedido</h2>
-        
-        <div class="row">
-            <!-- Formulario de datos -->
-            <div class="col-md-7">
-                <div class="card p-4 shadow-sm">
-                    <h4>Datos de Envío</h4>
-                    <form id="form-pago">
-                        <div class="mb-3">
-                            <label class="form-label">Nombre Completo</label>
-                            <input type="text" class="form-control" required placeholder="Tus nombres y apellidos">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Dirección de Entrega</label>
-                            <input type="text" class="form-control" required placeholder="Calle, número, distrito">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Teléfono de Contacto</label>
-                            <input type="text" class="form-control" required placeholder="Número de celular">
-                        </div>
-                        <button type="submit" class="btn btn-success w-100 py-2">Confirmar Pago y Finalizar Compra</button>
-                    </form>
-                </div>
-            </div>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/index.html">URBAN<span class="text-danger">STYLE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPago">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPago">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-danger" href="/Paginas/Ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/MisCompras.html">Mis Compras</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-primary" href="/Paginas/VendeConNosotros.html">Vende en UrbanStyle</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small fw-semibold text-muted" id="nombreUsuarioNav"></span>
+        <a href="/Paginas/login.html" id="btnLoginNavPago" class="btn btn-dark btn-sm">Ingresar</a>
+        <button type="button" id="btnSalirNavPago" class="btn btn-outline-dark btn-sm d-none" onclick="cerrarSesionUrbanStyle()">Salir</button>
+      </div>
+    </div>
+  </div>
+</nav>
 
-            <!-- Resumen del carrito -->
-            <div class="col-md-5">
-                <div class="card p-4 shadow-sm">
-                    <h4>Tus Productos</h4>
-                    <div id="resumen-carrito" class="list-group my-3">
-                        <!-- Aquí se cargarán los productos del localStorage -->
-                    </div>
-                    <hr>
-                    <h5 class="d-flex justify-content-between">
-                        <span>Total a Pagar:</span>
-                        <span id="resumen-total">S/ 0.00</span>
-                    </h5>
-                </div>
-            </div>
-        </div>
+<main class="container my-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Finalizar Compra</h1>
+      <p class="small text-muted mb-0">Revisa tus prendas seleccionadas, completa tus datos de entrega y confirma tu pedido.</p>
+    </div>
+    <a href="/Paginas/Ropa.html" class="btn btn-outline-dark btn-sm">Seguir comprando</a>
+  </div>
+
+  <div id="alertaPago" class="alert d-none mb-4" role="alert"></div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <section class="box-card p-4">
+        <h2 class="h5 fw-bold mb-3">Resumen del Carrito</h2>
+        <div id="resumenCarritoPago"></div>
+      </section>
     </div>
 
-    <!-- Script sencillo para pintar el carrito y simular la compra -->
-    <script>
-        function cargarResumenPago() {
-            const contenedor = document.getElementById("resumen-carrito");
-            const totalSpan = document.getElementById("resumen-total");
-            let items = JSON.parse(localStorage.getItem("carrito")) || [];
+    <div class="col-lg-5">
+      <section class="box-card p-4">
+        <h2 class="h5 fw-bold mb-3">Datos de Entrega y Pago</h2>
+        <form id="formPagoUrbanStyle" onsubmit="confirmarPedidoUrbanStyle(event)">
+          <div class="mb-3">
+            <label for="nombreEnvio" class="form-label small fw-semibold">Nombre de quien recibe</label>
+            <input type="text" id="nombreEnvio" class="form-control form-control-sm" placeholder="Ej. Erick Remicio" required />
+          </div>
 
-            if (items.length === 0) {
-                contenedor.innerHTML = '<p class="text-muted text-center">No hay productos en el carrito.</p>';
-                totalSpan.textContent = "S/ 0.00";
-                return;
-            }
+          <div class="mb-3">
+            <label for="correoEnvio" class="form-label small fw-semibold">Correo electrónico</label>
+            <input type="email" id="correoEnvio" class="form-control form-control-sm" placeholder="correo@ejemplo.com" required />
+          </div>
 
-            contenedor.innerHTML = "";
-            let total = 0;
+          <div class="row g-2 mb-3">
+            <div class="col-sm-6">
+              <label for="telefonoEnvio" class="form-label small fw-semibold">Teléfono</label>
+              <input type="text" id="telefonoEnvio" class="form-control form-control-sm" placeholder="987654321" required />
+            </div>
+            <div class="col-sm-6">
+              <label for="tipoEntregaPago" class="form-label small fw-semibold">Tipo de entrega</label>
+              <select id="tipoEntregaPago" class="form-select form-select-sm" onchange="renderizarResumenPago()">
+                <option value="ESTANDAR" data-costo="10">Estándar (S/ 10.00)</option>
+                <option value="EXPRESS" data-costo="20">Express (S/ 20.00)</option>
+                <option value="RECOJO" data-costo="0">Recojo en tienda (Gratis)</option>
+              </select>
+            </div>
+          </div>
 
-            items.forEach(item => {
-                total += Number(item.precio);
-                const div = document.createElement("div");
-                div.className = "list-group-item d-flex justify-content-between align-items-center";
-                div.innerHTML = `
-                    <span>${item.nombreProducto}</span>
-                    <strong>S/ ${Number(item.precio).toFixed(2)}</strong>
-                `;
-                contenedor.appendChild(div);
-            });
+          <div class="mb-3">
+            <label for="direccionEnvio" class="form-label small fw-semibold">Dirección de entrega</label>
+            <input type="text" id="direccionEnvio" class="form-control form-control-sm" placeholder="Av. o Calle, número y referencia" required />
+          </div>
 
-            totalSpan.textContent = "S/ " + total.toFixed(2);
-        }
+          <div class="mb-3">
+            <label for="metodoPago" class="form-label small fw-semibold">Método de pago</label>
+            <select id="metodoPago" class="form-select form-select-sm" onchange="actualizarPlaceholderReferencia()">
+              <option value="YAPE">Yape</option>
+              <option value="PLIN">Plin</option>
+              <option value="TARJETA">Tarjeta</option>
+            </select>
+            <input type="text" id="referenciaPago" class="form-control form-control-sm mt-2" placeholder="Número de celular o código de operación Yape" />
+          </div>
 
-        // Simular la compra al enviar el formulario
-        document.getElementById("form-pago").addEventListener("submit", function(e) {
-            e.preventDefault();
-            alert("¡Compra realizada con éxito! Gracias por tu preferencia.");
-            localStorage.removeItem("carrito"); // Limpiamos el carrito
-            window.location.href = "Ropa.html"; // Regresamos al catálogo principal
-        });
+          <hr />
 
-        cargarResumenPago();
-    </script>
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-muted">Subtotal prendas</span>
+            <span class="fw-semibold" id="subtotalPago">S/ 0.00</span>
+          </div>
+          <div class="d-flex justify-content-between small mb-2">
+            <span class="text-muted">Costo de envío</span>
+            <span class="fw-semibold" id="costoEnvioPago">S/ 10.00</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold">Total a pagar</span>
+            <span class="fw-bold fs-4 text-danger" id="totalPagar">S/ 10.00</span>
+          </div>
+
+          <button type="submit" id="btnConfirmarPedido" class="btn btn-dark w-100 fw-semibold">Confirmar pedido</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JavaScript/sesion-urbanstyle.js"></script>
+<script>
+  function mostrarMensajePago(texto, tipo = "info") {
+    const alerta = document.getElementById("alertaPago");
+    if (!alerta) return;
+    alerta.className = `alert alert-${tipo}`;
+    alerta.textContent = texto;
+    alerta.classList.remove("d-none");
+  }
+
+  function actualizarPlaceholderReferencia() {
+    const metodo = document.getElementById("metodoPago")?.value || "YAPE";
+    const inputRef = document.getElementById("referenciaPago");
+    if (!inputRef) return;
+    if (metodo === "YAPE" || metodo === "PLIN") {
+      inputRef.placeholder = `Número de celular o código de operación ${metodo}`;
+    } else {
+      inputRef.placeholder = "Últimos 4 dígitos o referencia de tarjeta";
+    }
+  }
+
+  function obtenerCostoEnvioActual() {
+    const selectEntrega = document.getElementById("tipoEntregaPago");
+    const opcion = selectEntrega?.selectedOptions?.[0];
+    return Number(opcion?.getAttribute("data-costo") || 0);
+  }
+
+  function cambiarCantidadPago(index, delta) {
+    if (typeof cambiarCantidadCarritoUrbanStyle === "function") {
+      cambiarCantidadCarritoUrbanStyle(index, delta);
+    }
+    renderizarResumenPago();
+  }
+
+  function quitarItemPago(index) {
+    if (typeof eliminarItemCarritoUrbanStyle === "function") {
+      eliminarItemCarritoUrbanStyle(index);
+    }
+    renderizarResumenPago();
+  }
+
+  function renderizarResumenPago() {
+    const contenedor = document.getElementById("resumenCarritoPago");
+    const items = typeof obtenerCarritoUrbanStyle === "function" ? obtenerCarritoUrbanStyle() : [];
+
+    if (!items.length) {
+      contenedor.innerHTML = `
+        <div class="text-center py-4">
+          <p class="text-muted mb-3">Tu carrito está vacío.</p>
+          <a href="/Paginas/Ropa.html" class="btn btn-dark btn-sm">Ir al catálogo</a>
+        </div>
+      `;
+      document.getElementById("subtotalPago").textContent = "S/ 0.00";
+      document.getElementById("costoEnvioPago").textContent = "S/ 0.00";
+      document.getElementById("totalPagar").textContent = "S/ 0.00";
+      return;
+    }
+
+    let subtotalGeneral = 0;
+
+    contenedor.innerHTML = items.map((it, idx) => {
+      const cant = Math.max(1, Number(it.cantidad || 1));
+      const unitario = typeof calcularPrecioUnitarioCarrito === "function"
+        ? calcularPrecioUnitarioCarrito(it)
+        : Number(it.precio || 0);
+      const subtotalItem = unitario * cant;
+      subtotalGeneral += subtotalItem;
+      const aplicaMayor = Number(it.precioMayorista || 0) > 0 && cant >= Number(it.cantidadMinimaMayorista || 12);
+
+      return `
+        <div class="d-flex gap-3 align-items-center border-bottom pb-3 mb-3">
+          <img src="${it.imagen || "/Imagenes/polo-basico.png"}" alt="${it.nombreProducto || "Prenda"}" class="img-resumen" />
+          <div class="flex-grow-1">
+            <div class="fw-bold">${it.nombreProducto || "Prenda UrbanStyle"}</div>
+            <div class="small text-muted">${it.tipo || "Prenda"} · ${it.publico || "Unisex"}${aplicaMayor ? " · Precio mayorista" : ""}</div>
+            <div class="small mt-1">Unitario: <strong>S/ ${unitario.toFixed(2)}</strong> · Subtotal: <strong class="text-danger">S/ ${subtotalItem.toFixed(2)}</strong></div>
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="cambiarCantidadPago(${idx}, -1)">-</button>
+              <span class="small fw-semibold">${cant}</span>
+              <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="cambiarCantidadPago(${idx}, 1)">+</button>
+              <button type="button" class="btn btn-link text-danger btn-sm ms-auto p-0 text-decoration-none" onclick="quitarItemPago(${idx})">Quitar</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const envio = obtenerCostoEnvioActual();
+    const total = subtotalGeneral + envio;
+
+    document.getElementById("subtotalPago").textContent = `S/ ${subtotalGeneral.toFixed(2)}`;
+    document.getElementById("costoEnvioPago").textContent = `S/ ${envio.toFixed(2)}`;
+    document.getElementById("totalPagar").textContent = `S/ ${total.toFixed(2)}`;
+  }
+
+  function precargarDatosUsuarioPago() {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    if (!sesion) return;
+
+    const btnLogin = document.getElementById("btnLoginNavPago");
+    const btnSalir = document.getElementById("btnSalirNavPago");
+    if (btnLogin) btnLogin.classList.add("d-none");
+    if (btnSalir) btnSalir.classList.remove("d-none");
+
+    const inputNombre = document.getElementById("nombreEnvio");
+    const inputCorreo = document.getElementById("correoEnvio");
+    const inputTel = document.getElementById("telefonoEnvio");
+    const inputDir = document.getElementById("direccionEnvio");
+
+    if (inputNombre && !inputNombre.value) inputNombre.value = sesion.nombre || "";
+    if (inputCorreo && !inputCorreo.value) inputCorreo.value = sesion.correo || sesion.usuario || "";
+    if (inputTel && !inputTel.value && sesion.telefono) inputTel.value = sesion.telefono;
+    if (inputDir && !inputDir.value && sesion.direccion) inputDir.value = sesion.direccion;
+  }
+
+  async function confirmarPedidoUrbanStyle(event) {
+    event.preventDefault();
+
+    const items = typeof obtenerCarritoUrbanStyle === "function" ? obtenerCarritoUrbanStyle() : [];
+    if (!items.length) {
+      mostrarMensajePago("Tu carrito está vacío. Agrega prendas antes de confirmar.", "warning");
+      return;
+    }
+
+    const nombre = document.getElementById("nombreEnvio").value.trim();
+    const correo = document.getElementById("correoEnvio").value.trim();
+    const telefono = document.getElementById("telefonoEnvio").value.trim();
+    const direccion = document.getElementById("direccionEnvio").value.trim();
+    const tipoEntrega = document.getElementById("tipoEntregaPago").value;
+    const metodoPago = document.getElementById("metodoPago").value;
+    const referenciaPago = document.getElementById("referenciaPago").value.trim();
+
+    const subtotal = items.reduce((acc, it) => {
+      const cant = Math.max(1, Number(it.cantidad || 1));
+      const unitario = typeof calcularPrecioUnitarioCarrito === "function"
+        ? calcularPrecioUnitarioCarrito(it)
+        : Number(it.precio || 0);
+      return acc + unitario * cant;
+    }, 0);
+
+    const costoEnvio = obtenerCostoEnvioActual();
+    const total = Number((subtotal + costoEnvio).toFixed(2));
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+
+    const pedidoData = {
+      idUsuario: sesion?.id || sesion?.idUsuario || null,
+      correoUsuario: correo,
+      nombreEnvio: nombre,
+      direccionEnvio: direccion,
+      telefonoEnvio: telefono,
+      tipoEntrega: tipoEntrega,
+      costoEnvio: costoEnvio,
+      metodoPago: metodoPago,
+      referenciaPago: referenciaPago,
+      total: total,
+      detalles: items.map(it => {
+        const cant = Math.max(1, Number(it.cantidad || 1));
+        const unitario = typeof calcularPrecioUnitarioCarrito === "function"
+          ? calcularPrecioUnitarioCarrito(it)
+          : Number(it.precio || 0);
+        return {
+          idProducto: it.id || it.idProducto,
+          cantidad: cant,
+          precioUnitario: unitario
+        };
+      })
+    };
+
+    const btn = document.getElementById("btnConfirmarPedido");
+    if (btn) btn.disabled = true;
+
+    try {
+      const resp = await fetch("/api/pedidos/crear", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(pedidoData)
+      });
+
+      if (!resp.ok) {
+        const msg = await resp.text();
+        throw new Error(msg || "No se pudo registrar el pedido.");
+      }
+
+      if (typeof vaciarCarritoUrbanStyle === "function") {
+        vaciarCarritoUrbanStyle();
+      }
+      renderizarResumenPago();
+      mostrarMensajePago("¡Pedido confirmado correctamente! Redirigiendo a Mis Compras...", "success");
+      setTimeout(() => {
+        window.location.href = "/Paginas/MisCompras.html";
+      }, 1500);
+    } catch (err) {
+      mostrarMensajePago(err.message || "Ocurrió un error al procesar el pago.", "danger");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    precargarDatosUsuarioPago();
+    actualizarPlaceholderReferencia();
+    renderizarResumenPago();
+  });
+</script>
 </body>
 </html>
