@@ -54,7 +54,7 @@
       <h1 class="h3 fw-bold mb-1">Reporte de Inventario</h1>
       <p class="small text-muted mb-0">Consulta el resumen de prendas y descarga el archivo Excel (.xlsx).</p>
     </div>
-    <a href="/api/productos/exportar-excel" class="btn btn-success btn-sm fw-semibold">Descargar .xlsx</a>
+    <button type="button" class="btn btn-success btn-sm fw-semibold" onclick="exportarReporteInventarioExcel()">Descargar .xlsx</button>
   </div>
 
   <section class="rep-box p-4 mb-4">
@@ -65,6 +65,7 @@
             <th>Producto</th>
             <th>Categoría</th>
             <th>Microempresa</th>
+            <th>Stock</th>
             <th>Precio Unit.</th>
             <th>Precio Mayor.</th>
             <th>Estado</th>
@@ -94,6 +95,7 @@
   exigirSoloAdminUrbanStyle();
 
   const CLAVE_SOPORTE_MENSAJES = "urbanstyle_soporte_mensajes";
+  let datosReporteActual = [];
 
   async function cargarReporte() {
     const locales = JSON.parse(localStorage.getItem("urbanstyle_productos_locales") || "[]");
@@ -106,22 +108,94 @@
       }
     } catch (e) {}
 
+    if (Array.isArray(locales) && locales.length > 0 && Array.isArray(datos) && datos.length > 0) {
+      datos = datos.map(apiProd => {
+        const idApi = String(apiProd.id ?? apiProd.idProducto ?? "").trim();
+        const nomApi = String(apiProd.nombreProducto || "").trim().toLowerCase();
+        const localMatch = locales.find(l => {
+          const idLoc = String(l.id ?? l.idProducto ?? "").trim();
+          const nomLoc = String(l.nombreProducto || "").trim().toLowerCase();
+          return (idApi && idLoc && idApi === idLoc) || (nomApi && nomLoc && nomApi === nomLoc);
+        });
+        if (!localMatch) return apiProd;
+        const stockApi = Number(apiProd.stock ?? 0);
+        const stockLoc = Number(localMatch.stock ?? stockApi);
+        return {
+          ...apiProd,
+          stock: Math.min(stockApi, stockLoc)
+        };
+      });
+    }
+
+    if (typeof aplicarOfertasYEdicionesUrbanStyle === "function" && Array.isArray(datos)) {
+      datos = aplicarOfertasYEdicionesUrbanStyle(datos);
+    }
+
+    datosReporteActual = Array.isArray(datos) ? datos : [];
+
     const tbody = document.getElementById("tbodyReporte");
-    if (!datos || datos.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">No hay productos para reportar.</td></tr>`;
+    if (datosReporteActual.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3">No hay productos para reportar.</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = datos.map(p => `
+    tbody.innerHTML = datosReporteActual.map(p => `
       <tr>
         <td class="fw-semibold">${p.nombreProducto || "Producto"}</td>
         <td>${p.tipo || "-"}</td>
         <td>${p.microempresa || "UrbanStyle"}</td>
+        <td>${Number(p.stock ?? 0)}</td>
         <td>S/ ${Number(p.precio || 0).toFixed(2)}</td>
         <td>S/ ${Number(p.precioMayorista || (Number(p.precio || 0) * 0.8)).toFixed(2)}</td>
         <td>${p.estadoAprobacion || "APROBADO"}</td>
       </tr>
     `).join("");
+  }
+
+  function exportarReporteInventarioExcel() {
+    if (!Array.isArray(datosReporteActual) || datosReporteActual.length === 0) return;
+
+    const filas = datosReporteActual.map(p => {
+      const precioUnit = Number(p.precio || 0);
+      const precioMayor = Number(p.precioMayorista || (precioUnit * 0.8));
+      const stock = Number(p.stock ?? 0);
+
+      return {
+        Producto: p.nombreProducto || "Producto",
+        Categoria: p.tipo || "-",
+        Microempresa: p.microempresa || "UrbanStyle",
+        Stock: stock,
+        PrecioUnitario: precioUnit.toFixed(2),
+        PrecioMayorista: precioMayor.toFixed(2),
+        ValorStockUnitario: (precioUnit * stock).toFixed(2),
+        Estado: p.estadoAprobacion || "APROBADO"
+      };
+    });
+
+    if (typeof XLSX !== "undefined" && XLSX.utils) {
+      const hoja = XLSX.utils.json_to_sheet(filas);
+      const libro = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(libro, hoja, "ReporteInventario");
+      XLSX.writeFile(libro, "reporte-inventario-urbanstyle.xlsx");
+      return;
+    }
+
+    const encabezados = Object.keys(filas[0]);
+    const escapar = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+    const csv = [
+      encabezados.map(escapar).join(";"),
+      ...filas.map(f => encabezados.map(k => escapar(f[k])).join(";"))
+    ].join("\r\n");
+
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "reporte-inventario-urbanstyle.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   }
 
   function leerQuejasAdmin() {
@@ -140,7 +214,9 @@
   function marcarQuejaAtendida(idx) {
     const arr = leerQuejasAdmin();
     if (!arr[idx]) return;
-    arr[idx].estado = arr[idx].estado === "ATENDIDO" ? "PENDIENTE" : "ATENDIDO";
+    const estaAtendido = arr[idx].atendido === true || String(arr[idx].estado || "").toUpperCase() === "ATENDIDO";
+    arr[idx].atendido = !estaAtendido;
+    arr[idx].estado = !estaAtendido ? "ATENDIDO" : "PENDIENTE";
     guardarQuejasAdmin(arr);
     renderizarQuejasAdmin();
   }
@@ -170,7 +246,7 @@
     }
 
     cont.innerHTML = quejas.map((q, idx) => {
-      const atendido = q.estado === "ATENDIDO";
+      const atendido = q.atendido === true || String(q.estado || "").toUpperCase() === "ATENDIDO";
       return `
         <div class="border rounded p-3 mb-2 ${atendido ? "bg-light" : "bg-white"}">
           <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">

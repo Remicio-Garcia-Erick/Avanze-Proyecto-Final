@@ -34,6 +34,15 @@
       border: 1px solid var(--border);
       background: #f3f4f6;
     }
+    .img-pedido-item {
+      width: 52px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      flex-shrink: 0;
+    }
     .badge-publico {
       background: #eef2ff;
       color: #1e40af;
@@ -55,7 +64,7 @@
         <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Ropa.html">Catálogo</a></li>
         <li class="nav-item"><a class="nav-link fw-semibold text-danger" href="/Paginas/Ofertas.html">Ofertas</a></li>
         <li class="nav-item"><a class="nav-link active fw-semibold" href="/Paginas/MisCompras.html">Mis Compras</a></li>
-        <li class="nav-item"><a class="nav-link fw-semibold" href="#servicio-contactos">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/Paginas/Contactos.html">Contacto</a></li>
         <li class="nav-item"><a class="nav-link fw-semibold text-primary" href="/Paginas/VendeConNosotros.html">Vende en UrbanStyle</a></li>
       </ul>
     </div>
@@ -78,7 +87,7 @@
       <section class="box-card p-4 mb-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h2 class="h5 fw-bold mb-0">Productos seleccionados</h2>
-          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="limpiarCarritoActual()">Vaciar carrito</button>
+          <button type="button" id="btnVaciarCarrito" class="btn btn-sm btn-outline-secondary" onclick="limpiarCarritoActual()">Vaciar carrito</button>
         </div>
         <div id="listaCarrito"></div>
       </section>
@@ -86,76 +95,6 @@
       <section class="box-card p-4 mb-4">
         <h2 class="h5 fw-bold mb-3">Mis pedidos realizados</h2>
         <div id="listaPedidos"></div>
-      </section>
-
-      <section class="box-card p-4" id="servicio-contactos">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-          <div>
-            <h2 class="h5 fw-bold mb-1">Servicio de contactos y soporte</h2>
-            <p class="small text-muted mb-0">¿Tuviste algún inconveniente con tu pedido, pago o entrega? Escríbenos aquí.</p>
-          </div>
-          <span class="badge bg-secondary">Atención Lun - Dom</span>
-        </div>
-
-        <div class="row g-3 mb-3">
-          <div class="col-md-4">
-            <div class="border rounded p-2 bg-light h-100">
-              <div class="small fw-bold">WhatsApp / Teléfono</div>
-              <div class="small text-muted">+51 987 654 321</div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="border rounded p-2 bg-light h-100">
-              <div class="small fw-bold">Correo de soporte</div>
-              <div class="small text-muted">soporte@urbanstyle.pe</div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="border rounded p-2 bg-light h-100">
-              <div class="small fw-bold">Sede principal</div>
-              <div class="small text-muted">San Juan de Miraflores, Lima</div>
-            </div>
-          </div>
-        </div>
-
-        <form id="formContactoSoporte" onsubmit="enviarMensajeSoporte(event)">
-          <div class="row g-2 mb-2">
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Tu nombre *</label>
-              <input type="text" id="contactoNombre" class="form-control form-control-sm" placeholder="Nombre completo" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Correo o teléfono *</label>
-              <input type="text" id="contactoMedio" class="form-control form-control-sm" placeholder="correo@ejemplo.com o 999888777" required />
-            </div>
-          </div>
-
-          <div class="row g-2 mb-2">
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Motivo</label>
-              <select id="contactoMotivo" class="form-select form-select-sm">
-                <option value="Problema con envío o recojo">Problema con envío o recojo</option>
-                <option value="Consulta de pago (Yape / Plin / Tarjeta)">Consulta de pago (Yape / Plin / Tarjeta)</option>
-                <option value="Cambio de talla o producto">Cambio de talla o producto</option>
-                <option value="Otro inconveniente">Otro inconveniente</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold">Código de pedido (opcional)</label>
-              <input type="text" id="contactoPedidoId" class="form-control form-control-sm" placeholder="Ej. US-123456" />
-            </div>
-          </div>
-
-          <div class="mb-2">
-            <label class="form-label small fw-semibold">Detalle del problema *</label>
-            <textarea id="contactoMensaje" rows="2" class="form-control form-control-sm" placeholder="Cuéntanos qué ocurrió para ayudarte..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-dark btn-sm px-4 fw-semibold">Enviar mensaje</button>
-          <div id="msgContactoSoporte" class="small mt-2"></div>
-        </form>
-
-        <div id="historialContactos" class="mt-3"></div>
       </section>
     </div>
 
@@ -222,7 +161,7 @@
 
           <div id="bloqueCamposPago" class="mb-3"></div>
 
-          <button type="submit" class="btn btn-dark w-100 fw-semibold">Finalizar compra</button>
+          <button type="submit" id="btnFinalizarCompra" class="btn btn-dark w-100 fw-semibold">Finalizar compra</button>
           <div id="msgCompra" class="small mt-2"></div>
         </form>
       </section>
@@ -233,10 +172,22 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/JavaScript/sesion-urbanstyle.js"></script>
 <script>
-  const CLAVE_SOPORTE_MENSAJES = "urbanstyle_soporte_mensajes";
+  const IMAGEN_POR_DEFECTO = "/Imagenes/polo-basico.png";
 
   function pen(n) {
     return `S/ ${Number(n || 0).toFixed(2)}`;
+  }
+
+  function esCuentaAdmin(sesion) {
+    if (!sesion) return false;
+    const rol = String(sesion.rol || sesion.role || "").trim().toUpperCase();
+    const correo = String(sesion.correo || sesion.usuario || "").trim().toLowerCase();
+    return rol === "ADMIN" || rol === "ADMINISTRADOR" || correo === "admin@urbanstyle.pe";
+  }
+
+  function resolverImagenItem(item) {
+    const img = String(item?.imagen || "").trim();
+    return img ? img : IMAGEN_POR_DEFECTO;
   }
 
   function leerItemsMisCompras() {
@@ -332,22 +283,55 @@
         </div>
       `;
     }
+    aplicarEstadoBloqueoAdmin();
+  }
+
+  function aplicarEstadoBloqueoAdmin() {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    const bloqueado = esCuentaAdmin(sesion);
+
+    const form = document.getElementById("formPagoPedido");
+    const btnFinalizar = document.getElementById("btnFinalizarCompra");
+    const btnVaciar = document.getElementById("btnVaciarCarrito");
+    const msg = document.getElementById("msgCompra");
+
+    if (form) {
+      form.querySelectorAll("input, select, button, textarea").forEach(el => {
+        el.disabled = bloqueado;
+      });
+    }
+    if (btnFinalizar) btnFinalizar.disabled = bloqueado;
+    if (btnVaciar) btnVaciar.disabled = bloqueado;
+
+    if (msg) {
+      msg.innerHTML = bloqueado
+        ? `<div class="alert alert-secondary py-2 mb-0">Las compras están deshabilitadas para cuentas de administrador.</div>`
+        : "";
+    }
   }
 
   function pintarCabeceraCuenta() {
-    const sesion = obtenerSesionUrbanStyle();
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
     const titulo = document.getElementById("tituloUsuarioCarrito");
     const detalle = document.getElementById("detalleCuentaCarrito");
     const aviso = document.getElementById("avisoSesion");
+
+    if (sesion && esCuentaAdmin(sesion)) {
+      titulo.textContent = "Vista de Compras (Cuenta Administrador)";
+      detalle.textContent = `Sesión activa: ${sesion.correo || sesion.nombre}. Las cuentas administrativas no realizan compras.`;
+      aviso.innerHTML = `
+        <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 mb-0">
+          <span class="small">Estás conectado como <strong>Administrador</strong>. Para comprar como cliente, ingresa con una cuenta de cliente o gestiona los pedidos desde el panel.</span>
+          <a href="/Paginas/AgregarProducto.html" class="btn btn-sm btn-dark">Ir al Panel Admin</a>
+        </div>
+      `;
+      return;
+    }
 
     if (sesion) {
       titulo.textContent = `Carrito de ${sesion.nombre}`;
       detalle.textContent = `Sesión activa: ${sesion.correo || sesion.nombre}. Este carrito pertenece únicamente a tu cuenta.`;
       aviso.innerHTML = "";
-      const inputNom = document.getElementById("contactoNombre");
-      const inputMed = document.getElementById("contactoMedio");
-      if (inputNom && !inputNom.value) inputNom.value = sesion.nombre || "";
-      if (inputMed && !inputMed.value) inputMed.value = sesion.correo || sesion.usuario || "";
     } else {
       titulo.textContent = "Carrito de Invitado";
       detalle.textContent = "Si inicias sesión, las prendas agregadas pasarán a tu carrito personal.";
@@ -361,6 +345,9 @@
   }
 
   function modificarCantidad(idx, delta) {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    if (esCuentaAdmin(sesion)) return;
+
     const items = leerItemsMisCompras();
     if (!items[idx]) return;
     if (typeof cambiarCantidadCarritoActual === "function") {
@@ -372,6 +359,9 @@
   }
 
   function fijarCantidad(idx, val) {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    if (esCuentaAdmin(sesion)) return;
+
     if (typeof cambiarCantidadCarritoActual === "function") {
       cambiarCantidadCarritoActual(idx, Number(val || 1));
     }
@@ -379,6 +369,9 @@
   }
 
   function quitarItem(idx) {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    if (esCuentaAdmin(sesion)) return;
+
     if (typeof eliminarItemCarritoActual === "function") {
       eliminarItemCarritoActual(idx);
     } else if (typeof eliminarItemCarritoUrbanStyle === "function") {
@@ -388,6 +381,9 @@
   }
 
   function limpiarCarritoActual() {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    if (esCuentaAdmin(sesion)) return;
+
     if (typeof vaciarCarritoUsuarioActual === "function") {
       vaciarCarritoUsuarioActual();
     } else if (typeof vaciarCarritoUrbanStyle === "function") {
@@ -397,6 +393,8 @@
   }
 
   function pintarCarrito() {
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
+    const bloqueado = esCuentaAdmin(sesion);
     const items = leerItemsMisCompras();
     const cont = document.getElementById("listaCarrito");
     const totalUnidades = items.reduce((acc, it) => acc + Math.max(1, Number(it.cantidad || 1)), 0);
@@ -407,6 +405,7 @@
       document.getElementById("txtSubtotal").textContent = pen(0);
       document.getElementById("txtEnvio").textContent = pen(0);
       document.getElementById("txtTotal").textContent = pen(0);
+      aplicarEstadoBloqueoAdmin();
       return;
     }
 
@@ -421,10 +420,11 @@
       return `
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 py-3 border-bottom">
           <div class="d-flex align-items-center gap-3">
-            <img src="${it.imagen || "/Imagenes/polo-basico.png"}" alt="${it.nombreProducto}" class="img-prenda" />
+            <img src="${resolverImagenItem(it)}" alt="${it.nombreProducto}" class="img-prenda" onerror="this.src='${IMAGEN_POR_DEFECTO}'" />
             <div>
               <div class="fw-bold">${it.nombreProducto}</div>
               <div class="small text-muted">${it.tipo || "Prenda"} · <span class="badge badge-publico">${it.publico || "Unisex"}</span></div>
+              <div class="small text-dark fw-semibold mt-1">Talla: ${it.talla || "M"} · Color: ${it.color || "Negro"}</div>
               <div class="small mt-1">
                 Precio unitario: <strong>${pen(calc.precio)}</strong>
                 ${calc.mayorista ? `<span class="badge bg-success ms-1">Mayorista (${calc.minMay}+)</span>` : `<span class="text-muted ms-1">(Mayorista desde ${calc.minMay}:${pen(it.precioMayorista)})</span>`}
@@ -433,11 +433,11 @@
           </div>
 
           <div class="d-flex align-items-center gap-2">
-            <button type="button" class="btn btn-sm btn-outline-dark" onclick="modificarCantidad(${idx}, -1)">-</button>
-            <input type="number" min="1" value="${cant}" class="form-control form-control-sm text-center" style="width: 64px;" onchange="fijarCantidad(${idx}, this.value)" />
-            <button type="button" class="btn btn-sm btn-outline-dark" onclick="modificarCantidad(${idx}, 1)">+</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" ${bloqueado ? "disabled" : ""} onclick="modificarCantidad(${idx}, -1)">-</button>
+            <input type="number" min="1" value="${cant}" class="form-control form-control-sm text-center" style="width: 64px;" ${bloqueado ? "disabled" : ""} onchange="fijarCantidad(${idx}, this.value)" />
+            <button type="button" class="btn btn-sm btn-outline-dark" ${bloqueado ? "disabled" : ""} onclick="modificarCantidad(${idx}, 1)">+</button>
             <div class="fw-bold ms-2" style="min-width: 82px; text-align: right;">${pen(importe)}</div>
-            <button type="button" class="btn btn-sm btn-outline-danger" onclick="quitarItem(${idx})">×</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" ${bloqueado ? "disabled" : ""} onclick="quitarItem(${idx})">×</button>
           </div>
         </div>
       `;
@@ -449,6 +449,15 @@
     document.getElementById("txtSubtotal").textContent = pen(subtotal);
     document.getElementById("txtEnvio").textContent = envio === 0 ? "GRATIS" : pen(envio);
     document.getElementById("txtTotal").textContent = pen(total);
+    aplicarEstadoBloqueoAdmin();
+  }
+
+  function obtenerClaseEstadoPedido(estado) {
+    const st = String(estado || "CONFIRMADO").toUpperCase();
+    if (st === "ENTREGADO") return "bg-success";
+    if (st === "EN CAMINO") return "bg-primary";
+    if (st === "EN PREPARACIÓN") return "bg-warning text-dark";
+    return "bg-dark";
   }
 
   function pintarPedidos() {
@@ -466,93 +475,145 @@
       return;
     }
 
-    cont.innerHTML = pedidos.map(p => `
-      <div class="border rounded p-3 mb-2">
-        <div class="d-flex justify-content-between align-items-center">
-          <span class="fw-bold small">Pedido ${p.id}</span>
-          <span class="badge bg-success">${p.estado}</span>
-        </div>
-        <div class="small text-muted mt-1">Pago: ${p.metodoPago} · ${p.entregaDetalle || p.direccion}</div>
-        <div class="small fw-semibold mt-1">Total pagado: ${pen(p.total)}</div>
-      </div>
-    `).join("");
-  }
+    cont.innerHTML = pedidos.map(p => {
+      const itemsHtml = Array.isArray(p.items) && p.items.length > 0
+        ? `<div class="mt-2 pt-2 border-top d-flex flex-column gap-2">
+            ${p.items.map(it => {
+              const cant = Math.max(1, Number(it.cantidad || 1));
+              const unit = calcularUnitarioItem(it).precio;
+              return `
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <div class="d-flex align-items-center gap-2 min-w-0">
+                    <img src="${resolverImagenItem(it)}" alt="${it.nombreProducto || "Prenda"}" class="img-pedido-item" onerror="this.src='${IMAGEN_POR_DEFECTO}'" />
+                    <div class="min-w-0">
+                      <div class="small fw-semibold text-truncate">${it.nombreProducto || "Prenda UrbanStyle"}</div>
+                      <div class="text-muted" style="font-size: 0.78rem;">Talla: ${it.talla || "M"} · Color: ${it.color || "Negro"} · Cant: x${cant}</div>
+                    </div>
+                  </div>
+                  <div class="small fw-semibold text-nowrap">${unit > 0 ? pen(unit * cant) : ""}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>`
+        : "";
 
-  function pintarMensajesSoporte() {
-    const cont = document.getElementById("historialContactos");
-    if (!cont) return;
-    let lista = [];
-    try {
-      lista = JSON.parse(localStorage.getItem(CLAVE_SOPORTE_MENSAJES) || "[]");
-    } catch (e) {
-      lista = [];
-    }
-    if (!Array.isArray(lista) || lista.length === 0) {
-      cont.innerHTML = "";
-      return;
-    }
+      const estadoTexto = String(p.estado || "CONFIRMADO").toUpperCase();
 
-    cont.innerHTML = `
-      <div class="small fw-bold mb-2">Consultas enviadas</div>
-      ${lista.slice(0, 5).map(m => `
-        <div class="border rounded p-2 mb-2 bg-light">
-          <div class="d-flex justify-content-between align-items-center">
-            <span class="small fw-semibold">${m.motivo}${m.pedidoId ? ` · ${m.pedidoId}` : ""}</span>
-            <span class="badge bg-dark">${m.fecha}</span>
+      return `
+        <div class="border rounded p-3 mb-3 bg-white">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+              <span class="fw-bold small">Pedido ${p.id}</span>
+              ${p.fecha ? `<span class="text-muted ms-2" style="font-size: 0.78rem;">${p.fecha}</span>` : ""}
+            </div>
+            <span class="badge ${obtenerClaseEstadoPedido(estadoTexto)}">${estadoTexto}</span>
           </div>
-          <div class="small text-muted mt-1">${m.mensaje}</div>
+          ${itemsHtml}
+          <div class="small text-muted mt-2">Pago: ${p.metodoPago} · ${p.entregaDetalle || p.direccion}</div>
+          <div class="small fw-bold mt-1">Total pagado: ${pen(p.total)}</div>
         </div>
-      `).join("")}
-    `;
+      `;
+    }).join("");
   }
 
-  function enviarMensajeSoporte(event) {
-    event.preventDefault();
-    const msgBox = document.getElementById("msgContactoSoporte");
-    const nombre = document.getElementById("contactoNombre").value.trim();
-    const medio = document.getElementById("contactoMedio").value.trim();
-    const motivo = document.getElementById("contactoMotivo").value;
-    const pedidoId = document.getElementById("contactoPedidoId").value.trim();
-    const mensaje = document.getElementById("contactoMensaje").value.trim();
-
-    if (!nombre || !medio || !mensaje) return;
-
-    const registro = {
-      id: `SOP-${Date.now().toString().slice(-5)}`,
-      fecha: new Date().toLocaleDateString("es-PE"),
-      nombre,
-      medio,
-      motivo,
-      pedidoId,
-      mensaje
-    };
-
-    let lista = [];
+  function descontarStockEnLocalStorage(items) {
+    let locales = [];
     try {
-      lista = JSON.parse(localStorage.getItem(CLAVE_SOPORTE_MENSAJES) || "[]");
+      locales = JSON.parse(localStorage.getItem("urbanstyle_productos_locales") || "[]");
     } catch (e) {
-      lista = [];
+      locales = [];
     }
-    lista.unshift(registro);
-    localStorage.setItem(CLAVE_SOPORTE_MENSAJES, JSON.stringify(lista));
+    if (!Array.isArray(locales) || locales.length === 0) return;
 
-    document.getElementById("formContactoSoporte").reset();
-    pintarCabeceraCuenta();
-    pintarMensajesSoporte();
-    msgBox.innerHTML = `<div class="alert alert-success py-1 mb-0">Mensaje enviado (${registro.id}). Te contactaremos por ${medio}.</div>`;
+    let ediciones = {};
+    try {
+      ediciones = JSON.parse(localStorage.getItem("urbanstyle_ediciones_productos") || "{}");
+    } catch (e) {
+      ediciones = {};
+    }
+
+    const actualizados = locales.map(prod => {
+      const idProd = String(prod.id ?? prod.idProducto ?? "").trim();
+      const nomProd = String(prod.nombreProducto || "").trim().toLowerCase();
+
+      const comprado = items.find(it => {
+        const idItem = String(it.id ?? it.idProducto ?? "").trim();
+        const nomItem = String(it.nombreProducto || "").trim().toLowerCase();
+        return (idProd && idItem && idProd === idItem) || (nomProd && nomItem && nomProd === nomItem);
+      });
+
+      if (!comprado) return prod;
+
+      const cantComprada = Math.max(1, Number(comprado.cantidad || 1));
+      const stockActual = Number(prod.stock ?? 0);
+      const nuevoStock = Math.max(0, stockActual - cantComprada);
+
+      const kId = idProd ? `id:${idProd}` : "";
+      const kNom = nomProd ? `nom:${nomProd}` : "";
+      [kId, kNom].forEach(k => {
+        if (k && ediciones[k]) {
+          ediciones[k] = { ...ediciones[k], stock: nuevoStock };
+        }
+      });
+
+      return { ...prod, stock: nuevoStock };
+    });
+
+    localStorage.setItem("urbanstyle_productos_locales", JSON.stringify(actualizados));
+    localStorage.setItem("urbanstyle_ediciones_productos", JSON.stringify(ediciones));
   }
 
-  function procesarCompra(event) {
+  async function descontarStockEnBackend(items) {
+    let productosApi = [];
+    try {
+      const resp = await fetch("/api/productos");
+      if (resp.ok) {
+        const data = await resp.json();
+        if (Array.isArray(data)) productosApi = data;
+      }
+    } catch (e) {
+    }
+
+    for (const it of items) {
+      const cantComprada = Math.max(1, Number(it.cantidad || 1));
+      const idProd = it.id ?? it.idProducto;
+      const prodActual = productosApi.find(p => String(p.id ?? p.idProducto) === String(idProd)) || it;
+      const stockBase = Number(prodActual.stock ?? it.stock ?? 0);
+      const nuevoStock = Math.max(0, stockBase - cantComprada);
+
+      if (idProd !== undefined && idProd !== null) {
+        try {
+          await fetch(`/api/productos/${idProd}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...prodActual, stock: nuevoStock })
+          });
+        } catch (err) {
+        }
+      }
+    }
+  }
+
+  async function procesarCompra(event) {
     event.preventDefault();
     const msg = document.getElementById("msgCompra");
-    const sesion = obtenerSesionUrbanStyle();
+    const sesion = typeof obtenerSesionUrbanStyle === "function" ? obtenerSesionUrbanStyle() : null;
 
     if (!sesion) {
       msg.innerHTML = `<div class="alert alert-danger py-2 mb-0">Inicia sesión primero para confirmar la compra. <a href="/Paginas/login.html" class="alert-link">Ir a login</a></div>`;
       return;
     }
 
-    const items = leerItemsMisCompras();
+    if (esCuentaAdmin(sesion)) {
+      msg.innerHTML = `<div class="alert alert-secondary py-2 mb-0">Las cuentas de administrador no pueden realizar compras.</div>`;
+      return;
+    }
+
+    const items = leerItemsMisCompras().map(it => ({
+      ...it,
+      imagen: resolverImagenItem(it)
+    }));
+
     if (items.length === 0) {
       msg.innerHTML = `<div class="alert alert-warning py-2 mb-0">Tu carrito está vacío.</div>`;
       return;
@@ -587,6 +648,9 @@
       estado: "CONFIRMADO"
     };
 
+    await descontarStockEnBackend(items);
+    descontarStockEnLocalStorage(items);
+
     const clavePedidos = obtenerClavePedidosActual();
     const pedidosUser = JSON.parse(localStorage.getItem(clavePedidos) || "[]");
     pedidosUser.unshift(pedido);
@@ -613,7 +677,7 @@
     pintarCabeceraCuenta();
     pintarCarrito();
     pintarPedidos();
-    pintarMensajesSoporte();
+    aplicarEstadoBloqueoAdmin();
     if (typeof sincronizarBarraSesion === "function") {
       sincronizarBarraSesion();
     }
